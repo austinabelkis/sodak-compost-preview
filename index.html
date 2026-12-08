@@ -190,6 +190,10 @@ form { display: grid; gap: 14px; }
 .order .plain li span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
 .order .total { display: flex; justify-content: space-between; font: 700 1.2rem var(--font-display); padding-top: 6px; }
 
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+.photo { display: block; width: 100%; border-radius: 18px; object-fit: cover; background: #cfdcc4; }
+.stack { display: grid; gap: 22px; }
+
 .newsbox { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
 
 footer { background: var(--soil); color: var(--on-soil-muted); padding: 52px 0 34px; font-size: 0.93rem; }
@@ -201,7 +205,7 @@ footer a:hover { color: var(--on-soil); }
 .legal { border-top: 1px solid rgba(255,255,255,0.14); margin-top: 34px; padding-top: 18px; font-size: 0.85rem; }
 
 @media (max-width: 900px) {
-  .hero-grid, .check-grid, .newsbox { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .hero-grid, .check-grid, .newsbox, .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .stats, .grid4, .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid3 { grid-template-columns: minmax(0, 1fr); }
   .focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -314,6 +318,18 @@ footer a:hover { color: var(--on-soil); }
           <p>Bring your full bucket during staffed hours and take home a clean, lined one. Can't make it? Use the self-serve bin.</p>
           <span class="price"><a href="#drop-off">See sites and hours</a></span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint">
+    <div class="wrap split">
+      <img class="photo" style="aspect-ratio: 6 / 5" src="https://images.squarespace-cdn.com/content/v1/61ef33f478fda246564e6ac5/fe33a5ff-2396-488f-b4a9-6d4e76460594/9078779C-3CAA-4B01-9A1A-C254E40239E8.jpg?format=1000w" alt="Three wooden compost bins on a lawn, with trees and blue sky behind" loading="lazy">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Where it goes</p>
+        <h2>Your scraps become compost here</h2>
+        <p>Volunteers tend the bins until food scraps break down into finished compost.</p>
+        <p><a class="btn btn-line" href="#learn" style="margin-top:8px">Why compost?</a></p>
       </div>
     </div>
   </section>
@@ -432,7 +448,9 @@ footer a:hover { color: var(--on-soil); }
         <p class="eyebrow">Two ways</p>
         <h2>Bucket swap or self-serve</h2>
       </div>
-      <div class="grid2">
+      <div class="split">
+      <img class="photo" style="aspect-ratio: 5 / 4" src="https://images.squarespace-cdn.com/content/v1/61ef33f478fda246564e6ac5/d4ca8f33-03a3-4c9b-862f-8b5c343de65f/IMG-3845.jpg?format=1000w" alt="A stack of green SoDak Compost buckets with liners, on grass under a tree" loading="lazy">
+      <div class="stack">
         <article class="card">
           <h3>Bucket swap</h3>
           <p>During staffed hours, hand over your full bucket and take home a clean, lined one for the week ahead. This is the easiest way to keep your bucket fresh.</p>
@@ -441,6 +459,7 @@ footer a:hover { color: var(--on-soil); }
           <h3>Self-serve</h3>
           <p>Outside staffed hours, empty your scraps into the bin at the compost site and take a new liner from the green mailbox. You keep your own bucket. Self-serve is open around the clock in winter and limited in summer, when scraps can't sit out in the heat.</p>
         </article>
+      </div>
       </div>
     </div>
   </section>
@@ -860,7 +879,7 @@ footer a:hover { color: var(--on-soil); }
   var bucket = function (y, h) { return '<svg viewBox="0 0 80 90" aria-hidden="true"><path d="M' + (40 - h) + ' ' + (y + 8) + 'h' + (h * 2) + 'l-5 ' + (74 - y) + 'H' + (45 - h) + 'Z" fill="#2c5a33"/><rect x="' + (36 - h) + '" y="' + y + '" width="' + (h * 2 + 8) + '" height="9" rx="3" fill="#1f4225"/><path d="M' + (42 - h) + ' ' + (y + 5) + 'C' + (42 - h) + ' ' + (y - 14) + ' ' + (38 + h) + ' ' + (y - 14) + ' ' + (38 + h) + ' ' + (y + 5) + '" fill="none" stroke="#62594f" stroke-width="3"/></svg>'; };
   var pack = function (w) { return '<svg viewBox="0 0 80 90" aria-hidden="true"><rect x="' + (40 - w) + '" y="22" width="' + (w * 2) + '" height="52" rx="5" fill="#9cc38f"/><rect x="' + (47 - w) + '" y="36" width="' + (w * 2 - 14) + '" height="6" rx="3" fill="#2c5a33"/><rect x="' + (47 - w) + '" y="48" width="' + (w - 2) + '" height="6" rx="3" fill="#2c5a33"/></svg>'; };
   var products = [
-    { name: 'Five-gallon bucket', price: 10, unit: '$10', note: 'The standard swap bucket.', pic: bucket(16, 28) },
+    { name: 'Five-gallon bucket', price: 10, unit: '$10', note: 'The standard swap bucket.', pic: '<img src="https://images.squarespace-cdn.com/content/v1/61ef33f478fda246564e6ac5/d4ca8f33-03a3-4c9b-862f-8b5c343de65f/IMG-3845.jpg?format=500w" alt="Green five-gallon SoDak Compost buckets" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:10px">' },
     { name: 'Countertop bucket', price: 15, unit: '$15', note: 'Three gallons, for smaller kitchens.', pic: bucket(30, 22) },
     { name: 'Five-gallon liners', price: 10, unit: '$10 for 25', note: 'BioBag compostable liners.', pic: pack(24) },
     { name: 'Countertop liners', price: 5, unit: '$5 for 25', note: 'Sized for the three-gallon bucket.', pic: pack(18) }
