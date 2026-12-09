@@ -56,7 +56,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .top { background: var(--soil); color: var(--on-soil); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
 .brand { font: 800 1.35rem var(--font-display); text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.brand svg { width: 30px; height: 30px; flex: none; }
+.brand img { display: block; height: 44px; width: auto; }
 .nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; font-size: 0.95rem; }
 .nav ul a { text-decoration: none; color: var(--on-soil-muted); padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav ul a:hover { color: var(--on-soil); }
