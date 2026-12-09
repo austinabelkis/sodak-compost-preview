@@ -3,755 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoDak Compost Site Concept</title>
+<title>SoDak Compost | Community composting in Sioux Falls</title>
+<meta name="description" content="Drop off your food scraps at two Sioux Falls sites and SoDak Compost turns them into compost. Free to join and run by volunteers.">
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SoDak Compost">
+<meta property="og:title" content="SoDak Compost | Community composting in Sioux Falls">
+<meta property="og:description" content="Drop off your food scraps at two Sioux Falls sites and SoDak Compost turns them into compost. Free to join and run by volunteers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#221a13">
+<link rel="icon" href="/sodak-compost-preview/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* Layout idea: a dark soil header band on every view, then light working sections.
-   Seven views routed on the hash; the home view answers a newcomer's questions in order. */
-:root {
-  color-scheme: light;
-  --soil: #221a13;
-  --soil-2: #34281d;
-  --paper: #f3f4ec;
-  --paper-2: #e9ebdf;
-  --card: #ffffff;
-  --leaf: #2c5a33;
-  --leaf-dark: #1f4225;
-  --marigold: #eba51c;
-  --ink: #221a13;
-  --muted: #62594f;
-  --line: #d9dacd;
-  --on-soil: #f3f1e7;
-  --on-soil-muted: #c4b9a8;
-  --font-display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
-  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
-  --wrap: 1120px;
-}
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
-img, svg { max-width: 100%; }
-a { color: inherit; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; margin: 0; text-wrap: balance; }
-h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 700; letter-spacing: -0.01em; }
-h3 { font-size: 1.22rem; font-weight: 700; }
-p { margin: 0; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
-.eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--leaf); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 600 1rem var(--font-body); text-decoration: none; cursor: pointer; padding: 13px 22px; border-radius: 999px; border: 2px solid transparent; }
-.btn-primary { background: var(--marigold); color: var(--soil); }
-.btn-primary:hover { background: #f5b63a; }
-.btn-ghost { border-color: rgba(243,241,231,0.45); color: var(--on-soil); background: transparent; }
-.btn-ghost:hover { border-color: var(--on-soil); }
-.btn-leaf { background: var(--leaf); color: #fff; }
-.btn-leaf:hover { background: var(--leaf-dark); }
-.btn-line { border-color: var(--leaf); color: var(--leaf); background: transparent; }
-.btn-line:hover { background: var(--leaf); color: #fff; }
-.btn-sm { padding: 9px 18px; font-size: 0.92rem; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
-
-.concept { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px dashed var(--muted); font-size: 0.82rem; color: var(--muted); text-align: center; padding: 7px 16px; }
-.concept strong { color: var(--ink); }
-.notice { background: var(--marigold); color: var(--soil); font-size: 0.92rem; font-weight: 500; }
-.notice .wrap { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; padding-top: 9px; padding-bottom: 9px; text-align: center; }
-.notice a { font-weight: 600; }
-
-.top { background: var(--soil); color: var(--on-soil); }
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 14px 16px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
-.brand { font: 800 1.35rem var(--font-display); text-decoration: none; display: flex; align-items: center; gap: 10px; }
-.brand svg { width: 30px; height: 30px; flex: none; }
-.nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; font-size: 0.95rem; }
-.nav ul a { text-decoration: none; color: var(--on-soil-muted); padding: 4px 0; border-bottom: 2px solid transparent; }
-.nav ul a:hover { color: var(--on-soil); }
-.nav ul a[aria-current="page"] { color: var(--on-soil); border-bottom-color: var(--marigold); }
-
-.soilband {
-  background:
-    radial-gradient(circle at 12% 22%, rgba(255,255,255,0.05) 0 2px, transparent 3px) 0 0 / 46px 46px,
-    radial-gradient(circle at 70% 60%, rgba(235,165,28,0.09) 0 1.5px, transparent 2.5px) 0 0 / 34px 34px,
-    radial-gradient(circle at 40% 85%, rgba(255,255,255,0.04) 0 3px, transparent 4px) 0 0 / 72px 72px,
-    linear-gradient(180deg, var(--soil) 0%, var(--soil-2) 100%);
-  color: var(--on-soil);
-}
-.soilband .eyebrow { color: var(--marigold); }
-.hero { padding: 48px 0 72px; }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; }
-.hero h1 { font-size: clamp(2.3rem, 5.6vw, 4.1rem); font-weight: 800; letter-spacing: -0.02em; margin: 14px 0 18px; }
-.hero h1 em { font-style: normal; color: var(--marigold); }
-.lede { font-size: 1.13rem; color: var(--on-soil-muted); max-width: 34em; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.fine { margin-top: 18px; font-size: 0.9rem; color: var(--on-soil-muted); }
-.pagehead { padding: 40px 0 48px; }
-.pagehead h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 800; letter-spacing: -0.02em; margin: 12px 0 14px; max-width: 18em; }
-
-.today { background: var(--paper); color: var(--ink); border-radius: 18px; padding: 22px; box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
-.today h2 { font-size: 1.15rem; margin-bottom: 4px; }
-.today .when { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
-.site-row { display: flex; gap: 14px; justify-content: space-between; align-items: flex-start; padding: 14px 0; border-top: 1px solid var(--line); }
-.site-row strong { display: block; font-family: var(--font-display); font-size: 1.05rem; }
-.addr { font-size: 0.92rem; color: var(--muted); }
-.pill { flex: none; font-size: 0.8rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; background: #e6e7da; color: var(--muted); white-space: nowrap; }
-.pill.open { background: var(--leaf); color: #fff; }
-.pill.open::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #9be28f; margin-right: 6px; vertical-align: 1px; }
-.next { font-size: 0.88rem; margin-top: 3px; }
-.today a.more { display: inline-block; margin-top: 12px; font-weight: 600; color: var(--leaf); }
-
-section { padding: 64px 0; }
-section.tint { background: var(--paper-2); }
-.sec-head { display: grid; gap: 10px; margin-bottom: 30px; max-width: 40em; }
-.sec-head p { color: var(--muted); }
-
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--card); }
-.step { padding: 26px 24px 28px; border-left: 1px solid var(--line); display: grid; gap: 10px; align-content: start; }
-.step:first-child { border-left: 0; }
-.step .num { font: 800 2.4rem var(--font-display); color: var(--leaf); line-height: 1; }
-.step p { color: var(--muted); font-size: 0.98rem; }
-.step .price { font-size: 0.9rem; font-weight: 600; }
-
-.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 26px 24px; display: grid; gap: 12px; align-content: start; }
-.card p { color: var(--muted); font-size: 0.98rem; }
-.card.dark { background: var(--soil); color: var(--on-soil); border-color: var(--soil); }
-.card.dark p { color: var(--on-soil-muted); }
-.card .btn { justify-self: start; margin-top: 6px; }
-.amount { font: 800 2.2rem var(--font-display); line-height: 1; }
-.amount small { font: 500 1rem var(--font-body); }
-
-.site { background: var(--card); border-radius: 18px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); }
-.map { height: 150px; position: relative; background: linear-gradient(90deg, transparent 48%, #fff 48% 52%, transparent 52%) 0 0 / 120px 100%, linear-gradient(0deg, transparent 46%, #fff 46% 54%, transparent 54%) 0 0 / 100% 90px, #cfdcc4; }
-.map::after { content: ""; position: absolute; left: 50%; top: 46%; width: 22px; height: 22px; background: var(--leaf); border: 4px solid #fff; border-radius: 50% 50% 50% 0; transform: translate(-50%, -50%) rotate(-45deg); box-shadow: 0 4px 10px rgba(0,0,0,0.25); }
-.map span, .flag { font-size: 0.72rem; color: var(--muted); background: rgba(255,255,255,0.9); padding: 2px 7px; border-radius: 6px; border: 1px dashed var(--muted); }
-.map span { position: absolute; right: 10px; bottom: 8px; }
-.flag { display: inline-block; justify-self: start; }
-.site .body { padding: 22px 24px 24px; display: grid; gap: 14px; align-content: start; }
-.site .head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
-th, td { text-align: left; padding: 9px 10px 9px 0; border-top: 1px solid var(--line); font-weight: 400; vertical-align: top; }
-thead th { border-top: 0; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
-tbody th { color: var(--muted); }
-td { font-weight: 600; }
-tr.now td, tr.now th { background: #eef3e6; }
-tr.now th::after { content: " (now)"; color: var(--leaf); font-weight: 600; }
-.tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 10px 22px; }
-.note { font-size: 0.9rem; color: var(--muted); }
-
-details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 20px; }
-details + details { margin-top: 10px; }
-summary { cursor: pointer; font-weight: 600; padding: 16px 0; }
-details p { padding-bottom: 18px; color: var(--muted); }
-
-.check-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: start; }
-.checker { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-label { font-weight: 600; display: block; margin-bottom: 6px; font-size: 0.95rem; }
-input, select, textarea { width: 100%; font: inherit; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); }
-textarea { min-height: 110px; resize: vertical; }
-.results, .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
-.results { margin-top: 16px; min-height: 216px; }
-.results li, .plain li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px; background: var(--paper); font-size: 0.97rem; }
-.card .plain li { background: var(--paper); }
-.tag { font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
-.tag.yes { background: #d9ecd5; color: var(--leaf-dark); }
-.tag.no { background: #f3d9d2; color: #7a2617; }
-.tag.ask { background: #f6e6bd; color: #6a4a05; }
-
-.impact { background: var(--leaf); color: #fff; padding: 56px 0; }
-.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
-.stat b { display: block; font: 800 clamp(2rem, 4.4vw, 3.1rem) var(--font-display); line-height: 1; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
-.stat span { font-size: 0.95rem; color: #d6e6d3; }
-.stat.todo b { color: rgba(255,255,255,0.45); }
-.stat.todo span { border: 1px dashed rgba(255,255,255,0.5); padding: 3px 8px; border-radius: 6px; display: inline-block; }
-
-form { display: grid; gap: 14px; }
-.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.form-note { font-size: 0.9rem; color: var(--leaf); min-height: 1.4em; }
-.inline-form { display: flex; gap: 10px; flex-wrap: wrap; }
-.inline-form input { flex: 1 1 200px; min-width: 0; border-radius: 999px; }
-.give { display: flex; flex-wrap: wrap; gap: 10px; }
-.give button { font: 700 1.05rem var(--font-display); padding: 12px 18px; border-radius: 12px; border: 2px solid rgba(243,241,231,0.4); background: transparent; color: var(--on-soil); cursor: pointer; }
-.give button[aria-pressed="true"] { background: var(--marigold); border-color: var(--marigold); color: var(--soil); }
-
-.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--leaf); color: #fff; display: grid; place-items: center; font: 800 1.6rem var(--font-display); }
-.role { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--leaf); }
-.focus { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.focus li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-weight: 500; }
-
-.product { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 8px; align-content: start; }
-.product .pic { height: 120px; border-radius: 10px; background: var(--paper); display: grid; place-items: center; }
-.product .pic svg { height: 84px; width: auto; }
-.product h3 { font-size: 1.02rem; }
-.cost { font-weight: 600; font-variant-numeric: tabular-nums; }
-.product p { font-size: 0.88rem; color: var(--muted); }
-.order { margin-top: 26px; }
-.order .plain li span:last-child { font-weight: 600; font-variant-numeric: tabular-nums; }
-.order .total { display: flex; justify-content: space-between; font: 700 1.2rem var(--font-display); padding-top: 6px; }
-
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
-.photo { display: block; width: 100%; border-radius: 18px; object-fit: cover; background: #cfdcc4; }
-.stack { display: grid; gap: 22px; }
-
-.newsbox { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
-
-footer { background: var(--soil); color: var(--on-soil-muted); padding: 52px 0 34px; font-size: 0.93rem; }
-.foot { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 30px; }
-footer h3 { color: var(--on-soil); font-size: 1rem; margin-bottom: 10px; }
-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--on-soil); }
-.legal { border-top: 1px solid rgba(255,255,255,0.14); margin-top: 34px; padding-top: 18px; font-size: 0.85rem; }
-
-@media (max-width: 900px) {
-  .hero-grid, .check-grid, .newsbox, .split { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .stats, .grid4, .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid3 { grid-template-columns: minmax(0, 1fr); }
-  .focus { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  section { padding: 48px 0; }
-  .hero { padding: 28px 0 52px; }
-  .nav ul { order: 3; width: 100%; gap: 4px 16px; }
-  .steps, .grid2, .fields { grid-template-columns: minmax(0, 1fr); }
-  .step { border-left: 0; border-top: 1px solid var(--line); }
-  .step:first-child { border-top: 0; }
-  .site-row { flex-direction: column; gap: 8px; }
-}
-@media (max-width: 420px) {
-  .grid4, .foot, .focus, .stats { grid-template-columns: minmax(0, 1fr); }
-}
-</style>
+<link rel="stylesheet" href="/sodak-compost-preview/assets/css/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="concept"><strong>Concept preview.</strong> A proposed redesign for sodakcompost.org, not the official site. Forms and buttons do not send or charge anything.</div>
+<div class="preview-banner"><strong>Preview build.</strong> A proposed new site for sodakcompost.org, not yet the official site.</div>
 
 <div class="notice">
   <div class="wrap">
-    <span id="seasonNote">Winter hours are in effect through March.</span>
-    <a href="#drop-off">See drop-off hours</a>
+    <span data-season-note="">Drop-off hours change with the season.</span>
+    <a href="/sodak-compost-preview/drop-off/">See drop-off hours</a>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap nav">
-    <a class="brand" href="#home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2c5a33"/><path d="M16 25V13m0 0c0-4 3-6 7-6 0 4-3 6-7 6Zm0 4c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z" fill="none" stroke="#f3f1e7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <a class="brand" href="/sodak-compost-preview/">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#2c5a33"></circle><path d="M16 25V13m0 0c0-4 3-6 7-6 0 4-3 6-7 6Zm0 4c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z" fill="none" stroke="#f3f1e7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
       SoDak Compost
     </a>
-    <ul id="navlinks">
-      <li><a href="#drop-off">Drop Off</a></li>
-      <li><a href="#accepted">What's Accepted</a></li>
-      <li><a href="#get-involved">Get Involved</a></li>
-      <li><a href="#learn">Learn</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#shop">Shop</a></li>
-    </ul>
-    <a class="btn btn-primary btn-sm" href="#get-involved">Donate</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/sodak-compost-preview/drop-off/">Drop Off</a></li>
+        <li><a href="/sodak-compost-preview/whats-accepted/">What&#39;s Accepted</a></li>
+        <li><a href="/sodak-compost-preview/get-involved/">Get Involved</a></li>
+        <li><a href="/sodak-compost-preview/learn/">Learn</a></li>
+        <li><a href="/sodak-compost-preview/about/">About</a></li>
+        <li><a href="/sodak-compost-preview/shop/">Shop</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/sodak-compost-preview/get-involved/#give">Donate</a>
   </div>
 </header>
 
-<main>
-
-<!-- HOME -->
-<div id="view-home">
-  <div class="soilband hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Community composting in Sioux Falls</p>
-        <h1>Drop off your food scraps. We turn them into <em>compost</em>.</h1>
-        <p class="lede">SoDak Compost is South Dakota's first community composting nonprofit. Bring a bucket to one of two drop-off sites and keep your kitchen scraps out of the landfill.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#get-involved">Start composting</a>
-          <a class="btn btn-ghost" href="#drop-off">Find a drop-off site</a>
-        </div>
-        <p class="fine">Free to join. We ask members for $10 a month if they can.</p>
+<main id="main">
+<div class="soilband hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Community composting in Sioux Falls</p>
+      <h1>Drop off your food scraps. We turn them into <em>compost</em>.</h1>
+      <p class="lede">SoDak Compost is South Dakota&#39;s first community composting nonprofit. Bring a bucket to one of two drop-off sites and keep your kitchen scraps out of the landfill.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/sodak-compost-preview/get-involved/">Start composting</a>
+        <a class="btn btn-ghost" href="/sodak-compost-preview/drop-off/">Find a drop-off site</a>
       </div>
-      <aside class="today" aria-label="Drop-off sites today">
-        <h2>Drop-off sites today</h2>
-        <p class="when" data-today>Sioux Falls time</p>
-        <div class="site-row">
-          <div>
-            <strong>IronFox Farm</strong>
-            <span class="addr">705 S Blauvelt Ave</span>
-            <div class="next" data-next="if">Staffed Wednesdays and Saturdays</div>
-          </div>
-          <span class="pill" data-pill="if">Hours vary</span>
-        </div>
-        <div class="site-row">
-          <div>
-            <strong>Spirit of Joy Church</strong>
-            <span class="addr">2208 W La Quinta St</span>
-            <div class="next" data-next="sj">Staffed Sundays 10 to 11 AM</div>
-          </div>
-          <span class="pill" data-pill="sj">Hours vary</span>
-        </div>
-        <a class="more" href="#drop-off">Hours and how drop-off works</a>
-      </aside>
+      <p class="fine">Free to join. We ask members for $10 a month if they can.</p>
     </div>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">How it works</p>
-        <h2>Three steps, once a week</h2>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <span class="num">1</span>
-          <h3>Get a bucket</h3>
-          <p>Pick up a five-gallon SoDak Compost bucket, or a three-gallon countertop bucket if you make less waste. They are yours to keep.</p>
-          <span class="price">$10 five-gallon · $15 countertop</span>
-        </div>
-        <div class="step">
-          <span class="num">2</span>
-          <h3>Fill it at home</h3>
-          <p>Collect fruit and vegetable scraps, coffee grounds, eggshells and more in a lined bucket through the week.</p>
-          <span class="price"><a href="#accepted">Check what's accepted</a></span>
-        </div>
-        <div class="step">
-          <span class="num">3</span>
-          <h3>Swap it</h3>
-          <p>Bring your full bucket during staffed hours and take home a clean, lined one. Can't make it? Use the self-serve bin.</p>
-          <span class="price"><a href="#drop-off">See sites and hours</a></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tint">
-    <div class="wrap split">
-      <img class="photo" style="aspect-ratio: 6 / 5" src="https://images.squarespace-cdn.com/content/v1/61ef33f478fda246564e6ac5/fe33a5ff-2396-488f-b4a9-6d4e76460594/9078779C-3CAA-4B01-9A1A-C254E40239E8.jpg?format=1000w" alt="Three wooden compost bins on a lawn, with trees and blue sky behind" loading="lazy">
-      <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">Where it goes</p>
-        <h2>Your scraps become compost here</h2>
-        <p>Volunteers tend the bins until food scraps break down into finished compost.</p>
-        <p><a class="btn btn-line" href="#learn" style="margin-top:8px">Why compost?</a></p>
-      </div>
-    </div>
-  </section>
-
-  <div class="impact">
-    <div class="wrap stats">
-      <div class="stat"><b>15–20%</b><span>of what Sioux Falls sends to the landfill could be composted</span></div>
-      <div class="stat"><b>2022</b><span>the year SoDak Compost started as a 501(c)(3)</span></div>
-      <div class="stat"><b>2</b><span>community drop-off sites, with more planned</span></div>
-      <div class="stat todo"><b>00,000</b><span>Add: pounds of food scraps diverted</span></div>
-    </div>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Get involved</p>
-        <h2>Run by volunteers, paid for by neighbors</h2>
-        <p>Grants, donations and volunteer hours keep both sites open. Every donation is tax deductible.</p>
-      </div>
-      <div class="grid3">
-        <article class="card dark">
-          <h3>Become a member</h3>
-          <div class="amount">$10 <small>a month</small></div>
-          <p>Covers materials and upkeep for the compost system you use every week.</p>
-          <a class="btn btn-primary" href="#get-involved">Give monthly</a>
-        </article>
-        <article class="card">
-          <h3>Volunteer</h3>
-          <p>Host a bucket swap, turn the piles or help at a workshop.</p>
-          <a class="btn btn-line" href="#get-involved">See how to help</a>
-        </article>
-        <article class="card">
-          <h3>Partner as a business</h3>
-          <p>Restaurants, offices, churches and schools can compost with us or sponsor a site.</p>
-          <a class="btn btn-line" href="#get-involved">Start a conversation</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="tint">
-    <div class="wrap">
-      <div class="newsbox">
-        <div class="sec-head" style="margin-bottom:0">
-          <h2>Get the Dirt</h2>
-          <p>Hour changes, workshops and news from the compost site.</p>
-        </div>
+    <aside class="today" aria-label="Drop-off sites today">
+      <h2>Drop-off sites today</h2>
+      <p class="when" data-today="">Sioux Falls time</p>
+      <div class="site-row" data-loc="ironfox">
         <div>
-          <form class="inline-form" data-demo style="display:flex">
-            <label for="news-email" style="position:absolute;left:-9999px">Email address</label>
-            <input id="news-email" type="email" placeholder="Email address" required>
-            <button class="btn btn-leaf" type="submit">Sign up</button>
-          </form>
-          <p class="form-note" aria-live="polite"></p>
+          <strong>IronFox Farm</strong>
+          <span class="addr">705 S Blauvelt Ave</span>
+          <div class="next" data-next="">Staffed hours are on the Drop Off page</div>
         </div>
+        <span class="pill" data-pill="">Hours vary</span>
       </div>
-    </div>
-  </section>
+      <div class="site-row" data-loc="spiritofjoy">
+        <div>
+          <strong>Spirit of Joy Church</strong>
+          <span class="addr">2208 W La Quinta St</span>
+          <div class="next" data-next="">Staffed hours are on the Drop Off page</div>
+        </div>
+        <span class="pill" data-pill="">Hours vary</span>
+      </div>
+      <a class="more" href="/sodak-compost-preview/drop-off/">Hours and how drop-off works</a>
+    </aside>
+  </div>
 </div>
 
-<!-- DROP OFF -->
-<div id="view-drop-off" hidden>
-  <div class="soilband pagehead">
-    <div class="wrap">
-      <p class="eyebrow">Drop off</p>
-      <h1>Two sites, two ways to drop off</h1>
-      <p class="lede">Come during staffed hours for a bucket swap, or use the self-serve bin when it suits you.</p>
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, once a week</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num" aria-hidden="true">1</span>
+        <h3>Get a bucket</h3>
+        <p>Pick up a five-gallon SoDak Compost bucket, or a three-gallon countertop bucket if you make less waste. They are yours to keep.</p>
+        <span class="price"><a href="/sodak-compost-preview/shop/">$10 five-gallon · $15 countertop</a></span>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">2</span>
+        <h3>Fill it at home</h3>
+        <p>Collect fruit and vegetable scraps, coffee grounds, eggshells and more in a lined bucket through the week.</p>
+        <span class="price"><a href="/sodak-compost-preview/whats-accepted/">Check what&#39;s accepted</a></span>
+      </div>
+      <div class="step">
+        <span class="num" aria-hidden="true">3</span>
+        <h3>Swap it</h3>
+        <p>Bring your full bucket during staffed hours and take home a clean, lined one. Can&#39;t make it? Use the self-serve bin.</p>
+        <span class="price"><a href="/sodak-compost-preview/drop-off/">See sites and hours</a></span>
+      </div>
     </div>
   </div>
+</section>
 
-  <section>
-    <div class="wrap grid2">
-      <article class="site">
-        <div class="map"><span>Map goes here</span></div>
-        <div class="body">
-          <div class="head">
-            <div><h3>IronFox Farm</h3><p class="addr">705 South Blauvelt Avenue, Sioux Falls</p></div>
-            <span class="pill" data-pill="if">Hours vary</span>
-          </div>
-          <table>
-            <tbody>
-              <tr><th scope="row">Wednesday</th><td data-h="ifWed">3–5 PM</td></tr>
-              <tr><th scope="row">Saturday</th><td data-h="ifSat">10 AM–12 PM</td></tr>
-              <tr><th scope="row">Self-serve bin</th><td data-h="ifSelf">Open 24/7 in winter</td></tr>
-            </tbody>
-          </table>
-          <p class="note" data-next="if"></p>
-          <a class="btn btn-leaf btn-sm" href="#" style="justify-self:start">Get directions</a>
-        </div>
-      </article>
-      <article class="site">
-        <div class="map"><span>Map goes here</span></div>
-        <div class="body">
-          <div class="head">
-            <div><h3>Spirit of Joy Church</h3><p class="addr">2208 West La Quinta Street, Sioux Falls</p></div>
-            <span class="pill" data-pill="sj">Hours vary</span>
-          </div>
-          <table>
-            <tbody>
-              <tr><th scope="row">Sunday</th><td>10–11 AM</td></tr>
-              <tr><th scope="row">Season</th><td>Same hours all year</td></tr>
-              <tr><th scope="row">Self-serve bin</th><td>Liners in the green mailbox</td></tr>
-            </tbody>
-          </table>
-          <p class="note" data-next="sj"></p>
-          <a class="btn btn-leaf btn-sm" href="#" style="justify-self:start">Get directions</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="tint">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Two ways</p>
-        <h2>Bucket swap or self-serve</h2>
-      </div>
-      <div class="split">
-      <img class="photo" style="aspect-ratio: 5 / 4" src="https://images.squarespace-cdn.com/content/v1/61ef33f478fda246564e6ac5/d4ca8f33-03a3-4c9b-862f-8b5c343de65f/IMG-3845.jpg?format=1000w" alt="A stack of green SoDak Compost buckets with liners, on grass under a tree" loading="lazy">
-      <div class="stack">
-        <article class="card">
-          <h3>Bucket swap</h3>
-          <p>During staffed hours, hand over your full bucket and take home a clean, lined one for the week ahead. This is the easiest way to keep your bucket fresh.</p>
-        </article>
-        <article class="card">
-          <h3>Self-serve</h3>
-          <p>Outside staffed hours, empty your scraps into the bin at the compost site and take a new liner from the green mailbox. You keep your own bucket. Self-serve is open around the clock in winter and limited in summer, when scraps can't sit out in the heat.</p>
-        </article>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Seasonal hours</p>
-        <h2>Staffed hours by season</h2>
-      </div>
-      <div class="tablewrap">
-        <table>
-          <thead><tr><th scope="col">Site and season</th><th scope="col">Days</th><th scope="col">Hours</th></tr></thead>
-          <tbody>
-            <tr data-season="summer"><th scope="row">IronFox Farm, April to October</th><td>Wednesday<br>Saturday</td><td>5–7 PM<br>8–10 AM</td></tr>
-            <tr data-season="winter"><th scope="row">IronFox Farm, November to March</th><td>Wednesday<br>Saturday</td><td>3–5 PM<br>10 AM–12 PM</td></tr>
-            <tr><th scope="row">Spirit of Joy Church, all year</th><td>Sunday</td><td>10–11 AM</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="tint">
-    <div class="wrap check-grid">
-      <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">Cost</p>
-        <h2>Free to join, supported by members</h2>
-        <p>There is no fee to drop off. We ask members to give $10 a month if they can, and every donation is tax deductible.</p>
-        <p><a class="btn btn-leaf" href="#get-involved" style="margin-top:8px">Sign up to compost</a></p>
-      </div>
-      <div>
-        <details>
-          <summary>Do you pick up food scraps?</summary>
-          <p>Not yet. Scraps are dropped off at the two sites on this page.</p>
-        </details>
-        <details>
-          <summary>Which bucket should I use?</summary>
-          <p>Most members use the five-gallon SoDak Compost bucket, which can be swapped each week. A three-gallon countertop bucket suits smaller kitchens. Both are in the shop.</p>
-        </details>
-        <details>
-          <summary>What can go in the bucket?</summary>
-          <p>See the What's Accepted page, or send us a message if you are unsure about an item.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ACCEPTED -->
-<div id="view-accepted" hidden>
-  <div class="soilband pagehead">
-    <div class="wrap">
-      <p class="eyebrow">What's accepted</p>
-      <h1>Can I compost this?</h1>
-      <p class="lede">Search for an item, or scan the lists below before you fill your bucket.</p>
+<section class="tint">
+  <div class="wrap split">
+    <img class="photo" style="aspect-ratio: 4 / 3" src="/sodak-compost-preview/assets/img/turning-the-pile.jpg" alt="Two volunteers turn food scraps in a wooden compost bin with shovels on a sunny day" width="1400" height="1050" loading="lazy">
+    <div class="sec-head flush">
+      <p class="eyebrow">Where it goes</p>
+      <h2>Your scraps become compost here</h2>
+      <p>Volunteers turn and tend the bins until food scraps break down into finished compost.</p>
+      <p><a class="btn btn-line" href="/sodak-compost-preview/learn/" style="margin-top:8px">Why compost?</a></p>
     </div>
   </div>
-  <section>
-    <div class="wrap check-grid">
-      <div class="checker">
-        <label for="item">Search an item</label>
-        <input id="item" type="search" placeholder="banana peel, coffee filter, pizza box" autocomplete="off">
-        <ul class="results" id="results" aria-live="polite"></ul>
-      </div>
-      <div class="sec-head" style="margin-bottom:0">
-        <h2>Not sure? Ask first.</h2>
-        <p>One wrong item can spoil a whole batch of compost. If something isn't listed, email info@sodakcompost.org and we'll add it.</p>
-        <span class="flag">Example answers. The real list comes from the SoDak Community Compost Guide.</span>
-        <p><a class="btn btn-line" href="#" style="margin-top:8px">Download the full guide (PDF)</a></p>
-      </div>
-    </div>
-  </section>
-  <section class="tint">
-    <div class="wrap grid3">
-      <article class="card"><h3>Yes</h3><ul class="plain" id="list-yes"></ul></article>
-      <article class="card"><h3>Check the guide</h3><ul class="plain" id="list-ask"></ul></article>
-      <article class="card"><h3>No</h3><ul class="plain" id="list-no"></ul></article>
-    </div>
-  </section>
+</section>
+
+<div class="impact">
+  <div class="wrap stats">
+    <div class="stat"><b>15–20%</b><span>of what Sioux Falls sends to the landfill could be composted</span></div>
+    <div class="stat"><b>2022</b><span>the year SoDak Compost started as a 501(c)(3)</span></div>
+    <div class="stat"><b>2</b><span>community drop-off sites, with more planned</span></div>
+  </div>
 </div>
 
-<!-- GET INVOLVED -->
-<div id="view-get-involved" hidden>
-  <div class="soilband pagehead">
-    <div class="wrap">
+<section>
+  <div class="wrap">
+    <div class="sec-head">
       <p class="eyebrow">Get involved</p>
-      <h1>Compost with us, give, or lend a hand</h1>
-      <p class="lede">Grants, donations and volunteers keep both sites running.</p>
+      <h2>Run by volunteers, paid for by neighbors</h2>
+      <p>Grants, donations and volunteer hours keep both sites open. Every donation is tax deductible.</p>
     </div>
-  </div>
-
-  <section>
-    <div class="wrap check-grid">
-      <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">Start composting</p>
-        <h2>Sign up in a minute</h2>
-        <p>Tell us which site you'll use. We'll reply with what to bring to your first drop-off.</p>
-      </div>
-      <div class="card">
-        <form data-demo>
-          <div class="fields">
-            <div><label for="su-first">First name</label><input id="su-first" type="text" required></div>
-            <div><label for="su-last">Last name</label><input id="su-last" type="text" required></div>
-          </div>
-          <div><label for="su-email">Email</label><input id="su-email" type="email" required></div>
-          <div class="fields">
-            <div><label for="su-site">Drop-off site</label>
-              <select id="su-site"><option>IronFox Farm</option><option>Spirit of Joy Church</option><option>Not sure yet</option></select></div>
-            <div><label for="su-bucket">Need a bucket?</label>
-              <select id="su-bucket"><option>Yes, five-gallon ($10)</option><option>Yes, countertop ($15)</option><option>No, I have one</option></select></div>
-          </div>
-          <button class="btn btn-leaf" type="submit" style="justify-self:start">Sign me up</button>
-        </form>
-        <p class="form-note" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="tint">
-    <div class="wrap grid2">
+    <div class="grid3">
       <article class="card dark">
-        <h3>Give</h3>
-        <p>Donations buy materials for the compost system and cover the cost of running both sites. SoDak Compost is a 501(c)(3), so gifts are tax deductible.</p>
-        <div class="give" role="group" aria-label="Donation amount">
-          <button type="button" aria-pressed="true">$10 a month</button>
-          <button type="button" aria-pressed="false">$25 a month</button>
-          <button type="button" aria-pressed="false">One time</button>
-        </div>
-        <a class="btn btn-primary" href="#" data-demo-link>Continue to donate</a>
-        <p class="form-note" aria-live="polite" style="color:var(--marigold)"></p>
+        <h3>Become a member</h3>
+        <div class="amount">$10 <small>a month</small></div>
+        <p>Covers materials and upkeep for the compost system you use every week.</p>
+        <a class="btn btn-primary" href="/sodak-compost-preview/get-involved/#give">Give monthly</a>
       </article>
       <article class="card">
         <h3>Volunteer</h3>
-        <p>We always need extra hands. Tell us what sounds good and we'll be in touch.</p>
-        <ul class="plain">
-          <li><span>Host a bucket swap</span></li>
-          <li><span>Turn and tend the piles</span></li>
-          <li><span>Help at workshops and events</span></li>
-        </ul>
-        <form class="inline-form" data-demo style="display:flex">
-          <label for="vol-email" style="position:absolute;left:-9999px">Email address</label>
-          <input id="vol-email" type="email" placeholder="Email address" required>
-          <button class="btn btn-leaf" type="submit">I'm interested</button>
-        </form>
-        <p class="form-note" aria-live="polite"></p>
+        
+        <p>Host a bucket swap, turn the piles or help at a workshop.</p>
+        <a class="btn btn-line" href="/sodak-compost-preview/get-involved/#volunteer">See how to help</a>
+      </article>
+      <article class="card">
+        <h3>Partner as a business</h3>
+        
+        <p>Restaurants, offices, churches and schools can compost with us or sponsor a site.</p>
+        <a class="btn btn-line" href="/sodak-compost-preview/get-involved/#business">Start a conversation</a>
       </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap check-grid">
-      <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">For businesses and groups</p>
-        <h2>Compost at work</h2>
-        <p>Restaurants, offices, churches and schools can keep food scraps out of the trash or sponsor a drop-off site. Tell us about your space and how much food waste you produce.</p>
+<section class="tint" id="newsletter">
+  <div class="wrap">
+    <div class="newsbox">
+      <div class="sec-head flush">
+        <h2>Get the Dirt</h2>
+        <p>Hour changes, workshops and news from the compost site.</p>
       </div>
-      <div class="card">
-        <form data-demo>
-          <div><label for="biz-org">Organization</label><input id="biz-org" type="text" required></div>
-          <div><label for="biz-email">Email</label><input id="biz-email" type="email" required></div>
-          <div><label for="biz-msg">What do you have in mind?</label><textarea id="biz-msg"></textarea></div>
-          <button class="btn btn-leaf" type="submit" style="justify-self:start">Send</button>
-        </form>
-        <p class="form-note" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-</div>
+      <div>
+        
+<form class="inline-form" data-form="" data-subject="Newsletter sign-up" action="mailto:info@sodakcompost.org" method="post" enctype="text/plain" data-thanks="Thanks. You are on the list.">
+  <label class="sr-only" for="news-email">Email address</label>
+  <input id="news-email" type="email" name="email" data-label="Please add this address to Get the Dirt" placeholder="Email address" autocomplete="email" required="">
+  <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-<!-- LEARN -->
-<div id="view-learn" hidden>
-  <div class="soilband pagehead">
-    <div class="wrap">
-      <p class="eyebrow">Learn</p>
-      <h1>Why compost?</h1>
-      <p class="lede">Composting turns food scraps into something soil can use. It is one of the simplest ways to cut what your household throws away.</p>
+  <button class="btn btn-leaf" type="submit">Sign up</button>
+</form>
+<p class="form-note" role="status"></p>
+
+      </div>
     </div>
   </div>
-  <section>
-    <div class="wrap grid2">
-      <article class="card"><h3>Less in the landfill</h3><p>Between 15 and 20 percent of what Sioux Falls sends to the landfill could be composted. Every bucket you drop off is space saved.</p></article>
-      <article class="card"><h3>Healthier soil</h3><p>Finished compost feeds plants, helps soil hold water and supports the microbes that keep gardens and farms productive.</p></article>
-      <article class="card"><h3>A lighter climate footprint</h3><p>Food buried in a landfill gives off methane as it breaks down. Composting avoids that and returns carbon to the ground.</p></article>
-      <article class="card"><h3>Stronger neighborhoods</h3><p>A shared compost site gets neighbors talking about food and waste, and creates ways to volunteer close to home.</p></article>
-    </div>
-    <div class="wrap" style="margin-top:22px">
-      <p class="note">For more on community composting, see the <a href="https://ilsr.org/composting/community-composters/">Institute for Local Self-Reliance</a>.</p>
-    </div>
-  </section>
-  <section class="tint">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Workshops and events</p>
-        <h2>Come see how it works</h2>
-      </div>
-      <div class="grid3">
-        <article class="card"><span class="flag">Placeholder</span><h3>Your next workshop</h3><p>Date, time, place and an RSVP button go here.</p></article>
-        <article class="card"><span class="flag">Placeholder</span><h3>Site open day</h3><p>Invite neighbors to tour the bins at a drop-off site.</p></article>
-        <article class="card"><span class="flag">Placeholder</span><h3>Latest news</h3><p>Short updates from the compost site, newest first.</p></article>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ABOUT -->
-<div id="view-about" hidden>
-  <div class="soilband pagehead">
-    <div class="wrap">
-      <p class="eyebrow">About</p>
-      <h1>South Dakota's first community composting nonprofit</h1>
-      <p class="lede">Since 2022, SoDak Compost has given Sioux Falls residents a simple, low-cost way to keep food scraps out of the landfill.</p>
-    </div>
-  </div>
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Our mission</p>
-        <h2>Make composting a normal part of life in Sioux Falls</h2>
-        <p>We are a 501(c)(3) that runs community drop-off sites and teaches people what food scraps can become, through workshops, partnerships and outreach.</p>
-      </div>
-      <ul class="focus">
-        <li>Keep food scraps out of the landfill</li>
-        <li>Teach what composting can do</li>
-        <li>Build a culture of sustainability</li>
-        <li>Open more sites across Sioux Falls</li>
-        <li>Share the benefits of healthy soil</li>
-        <li>Reconnect people with where food goes</li>
-      </ul>
-    </div>
-  </section>
-  <section class="tint">
-    <div class="wrap">
-      <div class="sec-head"><p class="eyebrow">The team</p><h2>Who runs it</h2></div>
-      <div class="grid2">
-        <article class="card">
-          <div class="avatar" aria-hidden="true">D</div>
-          <div><h3>Deirdre</h3><span class="role">Founder</span></div>
-          <p>Deirdre moved to Sioux Falls from Brooklyn in 2021 and found that, living in an apartment, she had no way to compost. She started SoDak Compost to fix that.</p>
-        </article>
-        <article class="card">
-          <div class="avatar" aria-hidden="true">C</div>
-          <div><h3>Carlos</h3><span class="role">Co-founder and community compost specialist</span></div>
-          <p>Carlos grew up in Sioux Falls. He teaches neighbors how food scraps become a resource and looks after the compost that results.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap check-grid">
-      <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">Partners and contact</p>
-        <h2>Hosted by neighbors</h2>
-        <p>Our drop-off sites are hosted by IronFox Farm and Spirit of Joy Church.</p>
-        <p>Email: info@sodakcompost.org<br>Instagram: @sodak_compost</p>
-        <span class="flag">Add: board members, funders and partner logos</span>
-      </div>
-      <div class="card">
-        <form data-demo>
-          <div><label for="ct-name">Name</label><input id="ct-name" type="text" required></div>
-          <div><label for="ct-email">Email</label><input id="ct-email" type="email" required></div>
-          <div><label for="ct-msg">Message</label><textarea id="ct-msg" required></textarea></div>
-          <button class="btn btn-leaf" type="submit" style="justify-self:start">Send</button>
-        </form>
-        <p class="form-note" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- SHOP -->
-<div id="view-shop" hidden>
-  <div class="soilband pagehead">
-    <div class="wrap">
-      <p class="eyebrow">Shop</p>
-      <h1>Buckets and liners</h1>
-      <p class="lede">Reserve what you need and pick it up at your next drop-off.</p>
-    </div>
-  </div>
-  <section>
-    <div class="wrap">
-      <div class="grid4" id="products"></div>
-      <div class="card order">
-        <h3>Your order</h3>
-        <ul class="plain" id="orderList"><li><span>Nothing added yet</span><span></span></li></ul>
-        <div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
-        <a class="btn btn-leaf" href="#" data-demo-link>Reserve for pickup</a>
-        <p class="form-note" aria-live="polite"></p>
-      </div>
-    </div>
-  </section>
-</div>
+</section>
 
 </main>
 
@@ -759,184 +195,41 @@ footer a:hover { color: var(--on-soil); }
   <div class="wrap">
     <div class="foot">
       <div>
-        <h3>SoDak Compost</h3>
+        <h2>SoDak Compost</h2>
         <p>A 501(c)(3) nonprofit keeping food scraps out of the Sioux Falls landfill since 2022.</p>
       </div>
       <div>
-        <h3>IronFox Farm</h3>
-        <ul><li>705 S Blauvelt Ave</li><li>Wed <span data-h="ifWed">3–5 PM</span></li><li>Sat <span data-h="ifSat">10 AM–12 PM</span></li></ul>
+        <h2>IronFox Farm</h2>
+        <ul>
+          <li>705 S Blauvelt Ave</li>
+          <li data-months="4,5,6,7,8,9,10">Wed 5–7 PM <span data-season-tag="">(April to October)</span></li>
+          <li data-months="4,5,6,7,8,9,10">Sat 8–10 AM <span data-season-tag="">(April to October)</span></li>
+          <li data-months="11,12,1,2,3">Wed 3–5 PM <span data-season-tag="">(November to March)</span></li>
+          <li data-months="11,12,1,2,3">Sat 10 AM–12 PM <span data-season-tag="">(November to March)</span></li>
+        </ul>
       </div>
       <div>
-        <h3>Spirit of Joy Church</h3>
-        <ul><li>2208 W La Quinta St</li><li>Sun 10–11 AM</li></ul>
+        <h2>Spirit of Joy Church</h2>
+        <ul>
+          <li>2208 W La Quinta St</li>
+          <li data-months="1,2,3,4,5,6,7,8,9,10,11,12">Sun 10–11 AM</li>
+        </ul>
       </div>
       <div>
-        <h3>Contact</h3>
-        <ul><li>info@sodakcompost.org</li><li>Instagram: @sodak_compost</li><li><a href="#get-involved">Volunteer</a></li></ul>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:info@sodakcompost.org">info@sodakcompost.org</a></li>
+          <li><a href="https://www.instagram.com/sodak_compost">Instagram: @sodak_compost</a></li>
+          <li><a href="/sodak-compost-preview/get-involved/#volunteer">Volunteer</a></li>
+          <li><a href="/sodak-compost-preview/about/#contact">Contact us</a></li>
+        </ul>
       </div>
     </div>
-    <p class="legal">Concept preview prepared as a redesign proposal. Hours, prices and addresses are taken from the current site's FAQ.</p>
+    <p class="legal">&copy; 2026 SoDak Compost. Sioux Falls, South Dakota. A 501(c)(3) nonprofit; donations are tax deductible.</p>
   </div>
 </footer>
 
-<script>
-/* Routing: one view per hash name */
-(function () {
-  var views = ['home', 'drop-off', 'accepted', 'get-involved', 'learn', 'about', 'shop'];
-  var first = true;
-  function show() {
-    var h = (location.hash || '').replace('#', '');
-    if (views.indexOf(h) === -1) h = 'home';
-    views.forEach(function (v) { document.getElementById('view-' + v).hidden = v !== h; });
-    Array.prototype.forEach.call(document.querySelectorAll('#navlinks a'), function (a) {
-      if (a.getAttribute('href') === '#' + h) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    });
-    if (!first) window.scrollTo(0, 0);
-    first = false;
-  }
-  window.addEventListener('hashchange', show);
-  show();
-})();
-
-/* Live drop-off status. Staffed hours from the current FAQ; November is treated as winter. */
-(function () {
-  var parts = {};
-  try {
-    new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', weekday: 'short', month: 'numeric', hour: 'numeric', minute: 'numeric', hour12: false })
-      .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
-  } catch (e) { return; }
-  var dayIdx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
-  var month = parseInt(parts.month, 10);
-  var now = (parseInt(parts.hour, 10) % 24) + parseInt(parts.minute, 10) / 60;
-  if (dayIdx < 0 || isNaN(month) || isNaN(now)) return;
-  var summer = month >= 4 && month <= 10;
-  var sched = {
-    'if': summer ? { 3: [17, 19], 6: [8, 10] } : { 3: [15, 17], 6: [10, 12] },
-    'sj': { 0: [10, 11] }
-  };
-  var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  function fmt(h) { return (h % 12 === 0 ? 12 : h % 12) + ' ' + (h >= 12 ? 'PM' : 'AM'); }
-  function status(s) {
-    var today = s[dayIdx];
-    if (today && now >= today[0] && now < today[1]) return { open: true, pill: 'Staffed now', next: 'Bucket swap until ' + fmt(today[1]) };
-    for (var i = 0; i < 8; i++) {
-      var d = (dayIdx + i) % 7, slot = s[d];
-      if (!slot || (i === 0 && now >= slot[1])) continue;
-      var label = i === 0 ? 'today' : (i === 1 ? 'tomorrow' : names[d]);
-      return { open: false, pill: 'Self-serve only', next: 'Next bucket swap ' + label + ', ' + fmt(slot[0]) + ' to ' + fmt(slot[1]) };
-    }
-    return { open: false, pill: 'Self-serve only', next: '' };
-  }
-  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
-  Object.keys(sched).forEach(function (key) {
-    var s = status(sched[key]);
-    each('[data-pill="' + key + '"]', function (el) { el.textContent = s.pill; el.className = 'pill' + (s.open ? ' open' : ''); });
-    each('[data-next="' + key + '"]', function (el) { el.textContent = s.next; });
-  });
-  each('[data-today]', function (el) { el.textContent = names[dayIdx] + ', Sioux Falls time'; });
-  each('[data-season="' + (summer ? 'summer' : 'winter') + '"]', function (el) { el.className = 'now'; });
-  if (summer) {
-    document.getElementById('seasonNote').textContent = 'Summer hours are in effect through October.';
-    each('[data-h="ifWed"]', function (el) { el.textContent = '5–7 PM'; });
-    each('[data-h="ifSat"]', function (el) { el.textContent = '8–10 AM'; });
-    each('[data-h="ifSelf"]', function (el) { el.textContent = 'Limited in summer heat'; });
-  }
-})();
-
-/* Accepted items: example data only */
-(function () {
-  var items = [
-    ['Fruit and vegetable scraps', 'yes'], ['Banana peels', 'yes'], ['Coffee grounds and paper filters', 'yes'],
-    ['Tea leaves', 'yes'], ['Eggshells', 'yes'], ['Bread, rice and pasta', 'yes'],
-    ['Meat, bones and dairy', 'ask'], ['Pizza boxes', 'ask'], ['Compostable cups and cutlery', 'ask'],
-    ['Plastic bags', 'no'], ['Produce stickers', 'no'], ['Glass and metal', 'no'], ['Pet waste', 'no']
-  ];
-  var words = { yes: 'Yes', no: 'No', ask: 'Check the guide' };
-  function row(it, withTag) {
-    var li = document.createElement('li');
-    var name = document.createElement('span'); name.textContent = it[0]; li.appendChild(name);
-    if (withTag) { var tag = document.createElement('span'); tag.className = 'tag ' + it[1]; tag.textContent = words[it[1]]; li.appendChild(tag); }
-    return li;
-  }
-  items.forEach(function (it) { document.getElementById('list-' + it[1]).appendChild(row(it, false)); });
-  var list = document.getElementById('results'), input = document.getElementById('item');
-  function render() {
-    var q = input.value.trim().toLowerCase();
-    var hits = items.filter(function (it) {
-      if (!q) return true;
-      return q.split(/\s+/).some(function (w) { return w.length > 2 && it[0].toLowerCase().indexOf(w.replace(/s$/, '')) !== -1; });
-    }).slice(0, 5);
-    list.innerHTML = '';
-    if (!hits.length) { var li = document.createElement('li'); li.textContent = 'Not on the list yet. Ask us at info@sodakcompost.org.'; list.appendChild(li); return; }
-    hits.forEach(function (it) { list.appendChild(row(it, true)); });
-  }
-  input.addEventListener('input', render);
-  render();
-})();
-
-/* Shop: reserve-for-pickup order */
-(function () {
-  var bucket = function (y, h) { return '<svg viewBox="0 0 80 90" aria-hidden="true"><path d="M' + (40 - h) + ' ' + (y + 8) + 'h' + (h * 2) + 'l-5 ' + (74 - y) + 'H' + (45 - h) + 'Z" fill="#2c5a33"/><rect x="' + (36 - h) + '" y="' + y + '" width="' + (h * 2 + 8) + '" height="9" rx="3" fill="#1f4225"/><path d="M' + (42 - h) + ' ' + (y + 5) + 'C' + (42 - h) + ' ' + (y - 14) + ' ' + (38 + h) + ' ' + (y - 14) + ' ' + (38 + h) + ' ' + (y + 5) + '" fill="none" stroke="#62594f" stroke-width="3"/></svg>'; };
-  var pack = function (w) { return '<svg viewBox="0 0 80 90" aria-hidden="true"><rect x="' + (40 - w) + '" y="22" width="' + (w * 2) + '" height="52" rx="5" fill="#9cc38f"/><rect x="' + (47 - w) + '" y="36" width="' + (w * 2 - 14) + '" height="6" rx="3" fill="#2c5a33"/><rect x="' + (47 - w) + '" y="48" width="' + (w - 2) + '" height="6" rx="3" fill="#2c5a33"/></svg>'; };
-  var products = [
-    { name: 'Five-gallon bucket', price: 10, unit: '$10', note: 'The standard swap bucket.', pic: '<img src="https://images.squarespace-cdn.com/content/v1/61ef33f478fda246564e6ac5/d4ca8f33-03a3-4c9b-862f-8b5c343de65f/IMG-3845.jpg?format=500w" alt="Green five-gallon SoDak Compost buckets" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:10px">' },
-    { name: 'Countertop bucket', price: 15, unit: '$15', note: 'Three gallons, for smaller kitchens.', pic: bucket(30, 22) },
-    { name: 'Five-gallon liners', price: 10, unit: '$10 for 25', note: 'BioBag compostable liners.', pic: pack(24) },
-    { name: 'Countertop liners', price: 5, unit: '$5 for 25', note: 'Sized for the three-gallon bucket.', pic: pack(18) }
-  ];
-  var qty = products.map(function () { return 0; });
-  var grid = document.getElementById('products');
-  products.forEach(function (p, i) {
-    var el = document.createElement('article');
-    el.className = 'product';
-    el.innerHTML = '<div class="pic">' + p.pic + '</div><h3></h3><span class="cost"></span><p></p>';
-    el.querySelector('h3').textContent = p.name;
-    el.querySelector('.cost').textContent = p.unit;
-    el.querySelector('p').textContent = p.note;
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'btn btn-line btn-sm'; b.textContent = 'Add'; b.style.justifySelf = 'start';
-    b.addEventListener('click', function () { qty[i]++; draw(); });
-    el.appendChild(b);
-    grid.appendChild(el);
-  });
-  function draw() {
-    var list = document.getElementById('orderList'), total = 0;
-    list.innerHTML = '';
-    products.forEach(function (p, i) {
-      if (!qty[i]) return;
-      total += qty[i] * p.price;
-      var li = document.createElement('li');
-      var a = document.createElement('span'); a.textContent = qty[i] + ' × ' + p.name;
-      var c = document.createElement('span'); c.textContent = '$' + qty[i] * p.price;
-      li.appendChild(a); li.appendChild(c); list.appendChild(li);
-    });
-    if (!total) { var li = document.createElement('li'); li.textContent = 'Nothing added yet'; list.appendChild(li); }
-    document.getElementById('orderTotal').textContent = '$' + total;
-  }
-})();
-
-/* Preview-only forms and buttons */
-(function () {
-  function note(el, msg) {
-    var box = el.closest('.card, .newsbox > div, article') || el.parentNode;
-    var n = box.querySelector('.form-note');
-    if (n) n.textContent = msg;
-  }
-  Array.prototype.forEach.call(document.querySelectorAll('form[data-demo]'), function (f) {
-    f.addEventListener('submit', function (e) { e.preventDefault(); note(f, 'Preview only: nothing was sent.'); });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-demo-link]'), function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); note(a, 'Preview only: nothing was charged or sent.'); });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('a[href="#"]:not([data-demo-link])'), function (a) {
-    a.addEventListener('click', function (e) { e.preventDefault(); });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.give button'), function (b) {
-    b.addEventListener('click', function () {
-      Array.prototype.forEach.call(b.parentNode.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    });
-  });
-})();
-</script>
+<script id="site-data" type="application/json">{"timezone":"America/Chicago","email":"info@sodakcompost.org","locations":[{"id":"ironfox","name":"IronFox Farm","street":"705 South Blauvelt Avenue","shortAddress":"705 S Blauvelt Ave","cityLine":"Sioux Falls, SD","mapAddress":"705 S Blauvelt Ave, Sioux Falls, SD","selfServe":"Any time in winter, limited in summer","seasons":[{"name":"Summer hours","label":"April to October","months":[4,5,6,7,8,9,10],"staffed":[{"day":"Wednesday","open":"17:00","close":"19:00"},{"day":"Saturday","open":"08:00","close":"10:00"}]},{"name":"Winter hours","label":"November to March","months":[11,12,1,2,3],"staffed":[{"day":"Wednesday","open":"15:00","close":"17:00"},{"day":"Saturday","open":"10:00","close":"12:00"}]}]},{"id":"spiritofjoy","name":"Spirit of Joy Church","street":"2208 West La Quinta Street","shortAddress":"2208 W La Quinta St","cityLine":"Sioux Falls, SD","mapAddress":"2208 W La Quinta St, Sioux Falls, SD","selfServe":"Any time in winter, limited in summer","seasons":[{"name":"Hours","label":"All year","months":[1,2,3,4,5,6,7,8,9,10,11,12],"staffed":[{"day":"Sunday","open":"10:00","close":"11:00"}]}]}],"closures":[]}</script>
+<script src="/sodak-compost-preview/assets/js/site.js" defer=""></script>
 </body>
 </html>
