@@ -1,0 +1,57 @@
+{
+  "groups": ["Food", "Paper", "Other"],
+  "items": [
+    { "name": "Vegetable scraps", "detail": "Peelings, pits and shells. Raw, cooked, spoiled, moldy or frozen.", "status": "yes", "group": "Food", "keywords": "veggies vegetables potato carrot onion peel peels skins" },
+    { "name": "Fruit scraps", "detail": "Peelings and pits. Spoiled, moldy or frozen is fine.", "status": "yes", "group": "Food", "keywords": "banana apple orange peel peels core cores rinds" },
+    { "name": "Eggs and eggshells", "detail": "Raw or hardboiled.", "status": "yes", "group": "Food", "keywords": "egg shell shells" },
+    { "name": "Grains", "detail": "Pasta, rice, beans, bread, cereal, nuts, seeds and dough.", "status": "yes", "group": "Food", "keywords": "noodles oats" },
+    { "name": "Tea", "detail": "Loose tea, bags, strings and tags, if they are made only of paper or cotton.", "status": "yes", "group": "Food", "keywords": "tea bag teabag leaves" },
+    { "name": "Shrimp and other soft shells", "detail": "Shells from shrimp and other soft-shelled crustaceans.", "status": "yes", "group": "Food", "keywords": "seafood crustacean" },
+    { "name": "Scobies", "detail": "Such as from kombucha production.", "status": "yes", "group": "Food", "keywords": "scoby kombucha" },
+    { "name": "Jellies, jams and preserves", "detail": "", "status": "yes", "group": "Food", "keywords": "jelly jam" },
+    { "name": "Coffee beans and grounds", "detail": "", "status": "yes", "group": "Food", "keywords": "coffee" },
+
+    { "name": "Napkins, paper towels and tissues", "detail": "Not used or soiled tissues.", "status": "yes", "group": "Paper", "keywords": "napkin towel tissue kleenex" },
+    { "name": "Paper egg cartons", "detail": "", "status": "yes", "group": "Paper", "keywords": "carton" },
+    { "name": "Shredded paper", "detail": "Not glossy.", "status": "yes", "group": "Paper", "keywords": "shred" },
+    { "name": "Newspaper", "detail": "Black and white or color. Not glossy.", "status": "yes", "group": "Paper", "keywords": "newsprint" },
+    { "name": "Paper towel and toilet paper rolls", "detail": "", "status": "yes", "group": "Paper", "keywords": "cardboard tube tubes roll" },
+    { "name": "BPI certified cups, plates and utensils", "detail": "Check bpiworld.org if you are not sure a product is certified.", "status": "yes", "group": "Paper", "keywords": "compostable cup plate fork spoon cutlery" },
+    { "name": "Paper", "detail": "Remove all stamps, staples, stickers and tape.", "status": "yes", "group": "Paper", "keywords": "envelope mail" },
+
+    { "name": "Cotton balls and Q-tip brand cotton swabs", "detail": "Unless they have makeup or chemicals on them.", "status": "yes", "group": "Other", "keywords": "qtip q-tips swab" },
+    { "name": "Flowers", "detail": "Unless painted or dyed with paints or dyes that are not food safe, or covered in glitter.", "status": "yes", "group": "Other", "keywords": "bouquet flower" },
+    { "name": "Houseplant trimmings and small plants", "detail": "Unless diseased or pest ridden.", "status": "yes", "group": "Other", "keywords": "plant plants leaves" },
+    { "name": "Wooden chopsticks and coffee stirrers", "detail": "", "status": "yes", "group": "Other", "keywords": "chopstick stir stick" },
+
+    { "name": "Stickers on produce", "detail": "Peel them off first.", "status": "no", "group": "Food", "keywords": "sticker label" },
+    { "name": "Grease or oil", "detail": "", "status": "no", "group": "Food", "keywords": "cooking oil fat" },
+    { "name": "Chewing gum", "detail": "", "status": "no", "group": "Food", "keywords": "" },
+    { "name": "Dairy products", "detail": "Yogurt, cheese and milks.", "status": "no", "group": "Food", "keywords": "milk butter" },
+    { "name": "Meat, fish and bones", "detail": "", "status": "no", "group": "Food", "keywords": "chicken beef pork bone" },
+    { "name": "Liquids", "detail": "Coffee, juice, kombucha, nut milks, pickle brine, tea and the like. A little bit is OK.", "status": "no", "group": "Food", "keywords": "liquid soup" },
+    { "name": "Sourdough starters", "detail": "", "status": "no", "group": "Food", "keywords": "starter" },
+    { "name": "Black walnut or pecan", "detail": "", "status": "no", "group": "Food", "keywords": "walnuts pecans" },
+
+    { "name": "Receipts", "detail": "", "status": "no", "group": "Paper", "keywords": "receipt" },
+    { "name": "Shiny paper and wrapping paper", "detail": "", "status": "no", "group": "Paper", "keywords": "glossy magazine gift wrap" },
+    { "name": "Wax, parchment and non-stick paper", "detail": "Including baking paper.", "status": "no", "group": "Paper", "keywords": "wax paper baking" },
+    { "name": "Wet wipes", "detail": "", "status": "no", "group": "Paper", "keywords": "wipe" },
+    { "name": "Used or soiled tissues and toilet paper", "detail": "", "status": "no", "group": "Paper", "keywords": "tissue kleenex" },
+    { "name": "Products without BPI certification", "detail": "Cups, plates and utensils must be BPI certified.", "status": "no", "group": "Paper", "keywords": "compostable cup plate fork" },
+    { "name": "Foil-lined containers and bags", "detail": "Microwave popcorn bags, juice boxes and chip bags.", "status": "no", "group": "Paper", "keywords": "foil popcorn juice box chips" },
+    { "name": "Ice cream tubs and frozen food boxes", "detail": "", "status": "no", "group": "Paper", "keywords": "carton" },
+    { "name": "Vacuum cleaner bags or contents", "detail": "", "status": "no", "group": "Paper", "keywords": "vacuum dust" },
+    { "name": "Rubber bands and twist ties", "detail": "", "status": "no", "group": "Paper", "keywords": "band tie" },
+
+    { "name": "Charcoal or coal", "detail": "", "status": "no", "group": "Other", "keywords": "briquettes" },
+    { "name": "BBQ or fireplace ashes", "detail": "", "status": "no", "group": "Other", "keywords": "ash grill" },
+    { "name": "Chemicals of any kind", "detail": "No make-up, disinfectant wipes or household cleaners.", "status": "no", "group": "Other", "keywords": "makeup cleaner chemical" },
+    { "name": "Corks", "detail": "", "status": "no", "group": "Other", "keywords": "cork wine" },
+    { "name": "Dryer sheets, lint, hair, fur, nail clippings and dental floss", "detail": "", "status": "no", "group": "Other", "keywords": "dryer floss pet" },
+    { "name": "Feces, cat litter, feminine hygiene products and diapers", "detail": "", "status": "no", "group": "Other", "keywords": "pet waste dog poop litter diaper tampon" },
+    { "name": "Glass, styrofoam and plastic of any kind", "detail": "", "status": "no", "group": "Other", "keywords": "plastic bag bottle foam" },
+    { "name": "Lawn clippings and yard waste", "detail": "", "status": "no", "group": "Other", "keywords": "grass leaves branches mower" },
+    { "name": "Latex", "detail": "", "status": "no", "group": "Other", "keywords": "gloves balloons" }
+  ]
+}

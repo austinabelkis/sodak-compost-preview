@@ -1,0 +1,34 @@
+{
+  "title": "What you can compost",
+  "description": "Search what can and can't go in your SoDak Compost bucket, from fruit scraps and coffee grounds to paper towels, and download the Community Compost Guide.",
+  "eyebrow": "What's accepted",
+  "heading": "Can I compost this?",
+  "lede": "Search for an item, or scan the lists below before you fill your bucket.",
+  "searchLabel": "Search an item",
+  "searchPlaceholder": "banana peel, coffee, paper towel",
+  "notFound": "Not on the list. If in doubt, throw it out. But first, send us an email.",
+  "aside": {
+    "heading": "Not sure? Ask first.",
+    "text": "If something isn't listed, send us an email before you add it.",
+    "guideLabel": "Download the Community Compost Guide (PDF)",
+    "guideUrl": "/assets/files/sodak-community-compost-guide.pdf"
+  },
+  "yesHeading": "Accepted",
+  "noHeading": "Not accepted",
+  "tips": {
+    "eyebrow": "Tips and tricks",
+    "heading": "Keeping a bucket at home",
+    "image": "/assets/img/buckets-and-liners.jpg",
+    "alt": "Green SoDak Compost buckets, a black countertop caddy and a roll of compostable liners on a kitchen counter",
+    "items": [
+      "Choose a spot for your bucket that works for you: under the sink, in the garage, or in the fridge if you have a small bin. Some people keep scraps in the freezer in a bowl or bag.",
+      "Give yourself a visual reminder to compost and drop off. It helps build the habit.",
+      "Line your bin with a BioBag or other BPI certified liner to keep it clean.",
+      "If your bin starts to smell, add shredded paper, newspaper (not glossy) or cardboard. If it is small enough, keep it in the fridge until drop-off day.",
+      "Every two or three days, fold down the bag inside your bucket and start a new one. Please do not tie bags.",
+      "Avoid adding liquids to your bin.",
+      "Cut large food scraps into small pieces to speed up composting.",
+      "Drop off your scraps each week."
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+[
+  {
+    "id": "ironfox",
+    "name": "IronFox Farm",
+    "street": "705 South Blauvelt Avenue",
+    "shortAddress": "705 S Blauvelt Ave",
+    "cityLine": "Sioux Falls, SD",
+    "mapAddress": "705 S Blauvelt Ave, Sioux Falls, SD",
+    "selfServe": "Any time in winter, limited in summer",
+    "seasons": [
+      {
+        "name": "Summer hours",
+        "label": "April to October",
+        "months": [
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10"
+        ],
+        "staffed": [
+          {
+            "day": "Wednesday",
+            "open": "17:00",
+            "close": "19:00"
+          },
+          {
+            "day": "Saturday",
+            "open": "08:00",
+            "close": "10:00"
+          }
+        ]
+      },
+      {
+        "name": "Winter hours",
+        "label": "November to March",
+        "months": [
+          "11",
+          "12",
+          "1",
+          "2",
+          "3"
+        ],
+        "staffed": [
+          {
+            "day": "Wednesday",
+            "open": "15:00",
+            "close": "17:00"
+          },
+          {
+            "day": "Saturday",
+            "open": "10:00",
+            "close": "12:00"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "spiritofjoy",
+    "name": "Spirit of Joy Church",
+    "street": "2208 West La Quinta Street",
+    "shortAddress": "2208 W La Quinta St",
+    "cityLine": "Sioux Falls, SD",
+    "mapAddress": "2208 W La Quinta St, Sioux Falls, SD",
+    "selfServe": "Any time in winter, limited in summer",
+    "seasons": [
+      {
+        "name": "Hours",
+        "label": "All year",
+        "months": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "staffed": [
+          {
+            "day": "Sunday",
+            "open": "10:00",
+            "close": "11:00"
+          }
+        ]
+      }
+    ]
+  }
+]

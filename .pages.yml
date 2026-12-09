@@ -1,0 +1,1261 @@
+# Editor configuration for Pages CMS (https://pagescms.org).
+# Each entry below becomes a form in the editor. "path" is the content file the form edits.
+media:
+  input: src/assets/img
+  output: /assets/img
+settings:
+  content:
+    merge: true
+content:
+  - name: everyday
+    label: Everyday updates
+    type: group
+    items:
+      - name: locations
+        label: Drop-off sites and hours
+        type: file
+        path: src/_data/locations.json
+        list: true
+        fields:
+          - name: id
+            label: Short code
+            type: string
+            description: Used behind the scenes. Lowercase, no spaces. Do not change it once set.
+            pattern: ^[a-z0-9-]+$
+          - name: name
+            label: Site name
+            type: string
+          - name: street
+            label: Street address
+            type: string
+          - name: shortAddress
+            label: Short address
+            type: string
+            description: For tight spaces, such as the footer.
+          - name: cityLine
+            label: City and state
+            type: string
+          - name: mapAddress
+            label: Address for the map
+            type: string
+            description: The full address the map and Get directions button use.
+          - name: selfServe
+            label: Self-serve bin note
+            type: string
+          - name: seasons
+            label: Seasons
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} ({label})"
+            fields:
+              - name: name
+                label: Season name
+                type: string
+                description: "For example: Summer hours."
+              - name: label
+                label: When it applies
+                type: string
+                description: "For example: April to October."
+              - name: months
+                label: Months
+                type: select
+                options:
+                  values:
+                    - value: "1"
+                      label: January
+                    - value: "2"
+                      label: February
+                    - value: "3"
+                      label: March
+                    - value: "4"
+                      label: April
+                    - value: "5"
+                      label: May
+                    - value: "6"
+                      label: June
+                    - value: "7"
+                      label: July
+                    - value: "8"
+                      label: August
+                    - value: "9"
+                      label: September
+                    - value: "10"
+                      label: October
+                    - value: "11"
+                      label: November
+                    - value: "12"
+                      label: December
+                  multiple: true
+                description: Tick every month this season covers. Each month should belong to exactly one season.
+              - name: staffed
+                label: Staffed hours
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{day}: {open} to {close}"
+                fields:
+                  - name: day
+                    label: Day
+                    type: select
+                    options:
+                      values:
+                        - Sunday
+                        - Monday
+                        - Tuesday
+                        - Wednesday
+                        - Thursday
+                        - Friday
+                        - Saturday
+                  - name: open
+                    label: Opens
+                    type: select
+                    options:
+                      values:
+                        - value: "06:00"
+                          label: 6:00 AM
+                        - value: "06:30"
+                          label: 6:30 AM
+                        - value: "07:00"
+                          label: 7:00 AM
+                        - value: "07:30"
+                          label: 7:30 AM
+                        - value: "08:00"
+                          label: 8:00 AM
+                        - value: "08:30"
+                          label: 8:30 AM
+                        - value: "09:00"
+                          label: 9:00 AM
+                        - value: "09:30"
+                          label: 9:30 AM
+                        - value: "10:00"
+                          label: 10:00 AM
+                        - value: "10:30"
+                          label: 10:30 AM
+                        - value: "11:00"
+                          label: 11:00 AM
+                        - value: "11:30"
+                          label: 11:30 AM
+                        - value: "12:00"
+                          label: 12:00 PM
+                        - value: "12:30"
+                          label: 12:30 PM
+                        - value: "13:00"
+                          label: 1:00 PM
+                        - value: "13:30"
+                          label: 1:30 PM
+                        - value: "14:00"
+                          label: 2:00 PM
+                        - value: "14:30"
+                          label: 2:30 PM
+                        - value: "15:00"
+                          label: 3:00 PM
+                        - value: "15:30"
+                          label: 3:30 PM
+                        - value: "16:00"
+                          label: 4:00 PM
+                        - value: "16:30"
+                          label: 4:30 PM
+                        - value: "17:00"
+                          label: 5:00 PM
+                        - value: "17:30"
+                          label: 5:30 PM
+                        - value: "18:00"
+                          label: 6:00 PM
+                        - value: "18:30"
+                          label: 6:30 PM
+                        - value: "19:00"
+                          label: 7:00 PM
+                        - value: "19:30"
+                          label: 7:30 PM
+                        - value: "20:00"
+                          label: 8:00 PM
+                        - value: "20:30"
+                          label: 8:30 PM
+                        - value: "21:00"
+                          label: 9:00 PM
+                  - name: close
+                    label: Closes
+                    type: select
+                    options:
+                      values:
+                        - value: "06:00"
+                          label: 6:00 AM
+                        - value: "06:30"
+                          label: 6:30 AM
+                        - value: "07:00"
+                          label: 7:00 AM
+                        - value: "07:30"
+                          label: 7:30 AM
+                        - value: "08:00"
+                          label: 8:00 AM
+                        - value: "08:30"
+                          label: 8:30 AM
+                        - value: "09:00"
+                          label: 9:00 AM
+                        - value: "09:30"
+                          label: 9:30 AM
+                        - value: "10:00"
+                          label: 10:00 AM
+                        - value: "10:30"
+                          label: 10:30 AM
+                        - value: "11:00"
+                          label: 11:00 AM
+                        - value: "11:30"
+                          label: 11:30 AM
+                        - value: "12:00"
+                          label: 12:00 PM
+                        - value: "12:30"
+                          label: 12:30 PM
+                        - value: "13:00"
+                          label: 1:00 PM
+                        - value: "13:30"
+                          label: 1:30 PM
+                        - value: "14:00"
+                          label: 2:00 PM
+                        - value: "14:30"
+                          label: 2:30 PM
+                        - value: "15:00"
+                          label: 3:00 PM
+                        - value: "15:30"
+                          label: 3:30 PM
+                        - value: "16:00"
+                          label: 4:00 PM
+                        - value: "16:30"
+                          label: 4:30 PM
+                        - value: "17:00"
+                          label: 5:00 PM
+                        - value: "17:30"
+                          label: 5:30 PM
+                        - value: "18:00"
+                          label: 6:00 PM
+                        - value: "18:30"
+                          label: 6:30 PM
+                        - value: "19:00"
+                          label: 7:00 PM
+                        - value: "19:30"
+                          label: 7:30 PM
+                        - value: "20:00"
+                          label: 8:00 PM
+                        - value: "20:30"
+                          label: 8:30 PM
+                        - value: "21:00"
+                          label: 9:00 PM
+      - name: closures
+        label: Closed days
+        type: file
+        path: src/_data/closures.json
+        list: true
+        fields:
+          - name: date
+            label: Date
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: location
+            label: Which site
+            type: select
+            options:
+              values:
+                - value: all
+                  label: Both sites
+                - value: ironfox
+                  label: IronFox Farm
+                - value: spiritofjoy
+                  label: Spirit of Joy Church
+            default: all
+          - name: note
+            label: Note
+            type: string
+            description: "For example: Closed for the holiday."
+            required: false
+      - name: events
+        label: Workshops and events
+        type: collection
+        path: src/events
+        filename: "{primary}.md"
+        view:
+          fields:
+            - title
+            - date
+          primary: title
+          sort:
+            - date
+          default:
+            sort: date
+            order: asc
+        fields:
+          - name: title
+            label: Event name
+            type: string
+          - name: date
+            label: Date
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: time
+            label: Time
+            type: string
+            description: "For example: 10 AM to 12 PM."
+            required: false
+          - name: place
+            label: Place
+            type: string
+            required: false
+          - name: summary
+            label: Short description
+            type: text
+            required: false
+          - name: link
+            label: Link for details or RSVP
+            type: string
+            required: false
+          - name: linkLabel
+            label: Link button text
+            type: string
+            required: false
+            description: Leave empty for "Details and RSVP".
+      - name: news
+        label: News posts
+        type: collection
+        path: src/news
+        filename: "{primary}.md"
+        view:
+          fields:
+            - title
+            - date
+          primary: title
+          sort:
+            - date
+          default:
+            sort: date
+            order: desc
+        fields:
+          - name: title
+            label: Headline
+            type: string
+          - name: date
+            label: Date
+            type: date
+            options:
+              format: yyyy-MM-dd
+          - name: summary
+            label: One-line summary
+            type: text
+            required: false
+          - name: body
+            label: Post
+            type: rich-text
+      - name: site
+        label: Announcement, links and contact
+        type: file
+        path: src/_data/site.json
+        fields:
+          - name: announcement
+            label: Announcement bar
+            type: object
+            fields:
+              - name: text
+                label: Announcement
+                type: string
+                required: false
+                description: Leave empty to show the current season automatically.
+              - name: linkText
+                label: Link text
+                type: string
+                required: false
+              - name: linkUrl
+                label: Link address
+                type: string
+                required: false
+          - name: email
+            label: Contact email
+            type: string
+          - name: instagram
+            label: Instagram name
+            type: string
+            description: Without the @.
+          - name: signupFormUrl
+            label: Composting sign-up form link
+            type: string
+          - name: donateUrl
+            label: Donation page link
+            type: string
+          - name: name
+            label: Organization name
+            type: string
+          - name: tagline
+            label: Tagline
+            type: string
+          - name: description
+            label: Search description for the home page
+            type: text
+          - name: blurb
+            label: Footer sentence
+            type: text
+          - name: city
+            label: City and state
+            type: string
+          - name: shareImage
+            label: Picture shown when the site is shared
+            type: image
+          - name: forms
+            label: Form service
+            type: object
+            fields:
+              - name: endpoint
+                label: Form address
+                type: string
+                required: false
+                description: Leave empty to have forms open the visitor's email app.
+              - name: accessKey
+                label: Access key
+                type: string
+                required: false
+          - name: newsletter
+            label: Newsletter service
+            type: object
+            fields:
+              - name: action
+                label: Sign-up address
+                type: string
+                required: false
+              - name: emailField
+                label: Email field name
+                type: string
+                required: false
+          - name: nav
+            label: Menu
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: label
+                label: Label
+                type: string
+              - name: url
+                label: Page address
+                type: string
+          - name: url
+            label: Website address
+            type: string
+            description: The live site address. Change only if the domain changes.
+          - name: timezone
+            label: Time zone
+            type: string
+            hidden: true
+  - name: lists
+    label: Lists
+    type: group
+    items:
+      - name: accepted
+        label: What is accepted
+        type: file
+        path: src/_data/accepted.json
+        fields:
+          - name: items
+            label: Items
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{name} ({status})"
+            fields:
+              - name: name
+                label: Item
+                type: string
+              - name: detail
+                label: Detail
+                type: text
+                required: false
+              - name: status
+                label: Accepted?
+                type: select
+                options:
+                  values:
+                    - value: "yes"
+                      label: Yes, accepted
+                    - value: "no"
+                      label: No, not accepted
+              - name: group
+                label: Group
+                type: select
+                options:
+                  values:
+                    - Food
+                    - Paper
+                    - Other
+              - name: keywords
+                label: Extra search words
+                type: string
+                required: false
+                description: "Other words people might type, separated by spaces. For example: banana apple peel."
+          - name: groups
+            label: Groups
+            type: string
+            list: true
+            description: The headings items are sorted under.
+      - name: faqs
+        label: Questions and answers
+        type: file
+        path: src/_data/faqs.json
+        list: true
+        fields:
+          - name: question
+            label: Question
+            type: string
+          - name: answer
+            label: Answer
+            type: text
+      - name: products
+        label: "Shop: buckets and liners"
+        type: file
+        path: src/_data/products.json
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: price
+            label: Price in dollars
+            type: number
+            description: A number only, used to add up the total.
+          - name: priceLabel
+            label: Price as shown
+            type: string
+            description: "For example: $10 for 25."
+          - name: note
+            label: Short note
+            type: string
+            required: false
+          - name: image
+            label: Photo
+            type: image
+            required: false
+          - name: alt
+            label: Photo description
+            type: string
+            required: false
+            description: A few words for people who cannot see the photo.
+      - name: team
+        label: Team
+        type: file
+        path: src/_data/team.json
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+          - name: role
+            label: Role
+            type: string
+          - name: bio
+            label: Bio
+            type: text
+          - name: photo
+            label: Photo
+            type: image
+            required: false
+  - name: pages
+    label: Page text
+    type: group
+    items:
+      - name: page-home
+        label: Home
+        type: file
+        path: src/_data/pages/home.json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search description
+            type: text
+            description: One or two sentences shown under the title in search results.
+          - name: hero
+            label: Top of page
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: highlight
+                label: Word to highlight
+                type: string
+                required: false
+                description: One word from the heading, shown in yellow.
+              - name: lede
+                label: Intro text
+                type: text
+              - name: primaryLabel
+                label: Main button text
+                type: string
+              - name: primaryUrl
+                label: Main button link
+                type: string
+              - name: secondaryLabel
+                label: Second button text
+                type: string
+              - name: secondaryUrl
+                label: Second button link
+                type: string
+              - name: fine
+                label: Small print
+                type: string
+                required: false
+          - name: today
+            label: Today box
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: linkLabel
+                label: Link text
+                type: string
+          - name: steps
+            label: How it works
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: items
+                label: Steps
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: text
+                    label: Text
+                    type: text
+                  - name: note
+                    label: Note
+                    type: string
+                    required: false
+                  - name: noteUrl
+                    label: Note link
+                    type: string
+                    required: false
+          - name: feature
+            label: Photo section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: image
+                label: Photo
+                type: image
+              - name: alt
+                label: Photo description
+                type: string
+              - name: buttonLabel
+                label: Button text
+                type: string
+              - name: buttonUrl
+                label: Button link
+                type: string
+          - name: stats
+            label: Numbers band
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{figure}"
+            fields:
+              - name: figure
+                label: Number
+                type: string
+              - name: label
+                label: What it means
+                type: string
+          - name: involved
+            label: Get involved
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: cards
+                label: Cards
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: amount
+                    label: Amount
+                    type: string
+                    required: false
+                  - name: amountUnit
+                    label: Amount unit
+                    type: string
+                    required: false
+                  - name: text
+                    label: Text
+                    type: text
+                  - name: buttonLabel
+                    label: Button text
+                    type: string
+                  - name: buttonUrl
+                    label: Button link
+                    type: string
+                  - name: dark
+                    label: Dark card
+                    type: boolean
+                    required: false
+          - name: newsletter
+            label: Newsletter box
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: buttonLabel
+                label: Button text
+                type: string
+      - name: page-dropoff
+        label: Drop Off
+        type: file
+        path: src/_data/pages/dropoff.json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search description
+            type: text
+            description: One or two sentences shown under the title in search results.
+          - name: eyebrow
+            label: Small label above the heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: lede
+            label: Intro text
+            type: text
+          - name: ways
+            label: Two ways to drop off
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: image
+                label: Photo
+                type: image
+              - name: alt
+                label: Photo description
+                type: string
+              - name: items
+                label: Ways
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{title}"
+                fields:
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: text
+                    label: Text
+                    type: text
+          - name: seasonal
+            label: Seasonal hours section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: note
+                label: Note
+                type: text
+          - name: closures
+            label: Closed days section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+          - name: cost
+            label: Cost section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: buttonLabel
+                label: Button text
+                type: string
+              - name: buttonUrl
+                label: Button link
+                type: string
+          - name: faqHeading
+            label: Questions heading
+            type: string
+      - name: page-accepted
+        label: What's Accepted
+        type: file
+        path: src/_data/pages/accepted.json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search description
+            type: text
+            description: One or two sentences shown under the title in search results.
+          - name: eyebrow
+            label: Small label above the heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: lede
+            label: Intro text
+            type: text
+          - name: searchLabel
+            label: Search box label
+            type: string
+          - name: searchPlaceholder
+            label: Search box example text
+            type: string
+          - name: notFound
+            label: Message when nothing matches
+            type: text
+          - name: aside
+            label: Ask first box
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: guideLabel
+                label: Guide button text
+                type: string
+              - name: guideUrl
+                label: Guide file link
+                type: string
+          - name: yesHeading
+            label: Accepted heading
+            type: string
+          - name: noHeading
+            label: Not accepted heading
+            type: string
+          - name: tips
+            label: Tips
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: image
+                label: Photo
+                type: image
+              - name: alt
+                label: Photo description
+                type: string
+              - name: items
+                label: Tips
+                type: text
+                list: true
+      - name: page-involved
+        label: Get Involved
+        type: file
+        path: src/_data/pages/involved.json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search description
+            type: text
+            description: One or two sentences shown under the title in search results.
+          - name: eyebrow
+            label: Small label above the heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: lede
+            label: Intro text
+            type: text
+          - name: start
+            label: Start composting
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: buttonLabel
+                label: Button text
+                type: string
+              - name: note
+                label: Note under the button
+                type: string
+                required: false
+              - name: steps
+                label: Steps
+                type: string
+                list: true
+          - name: give
+            label: Give
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: amount
+                label: Suggested amount
+                type: string
+              - name: amountUnit
+                label: Amount unit
+                type: string
+              - name: buttonLabel
+                label: Button text
+                type: string
+          - name: volunteer
+            label: Volunteer
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: roles
+                label: Ways to help
+                type: string
+                list: true
+              - name: buttonLabel
+                label: Button text
+                type: string
+          - name: business
+            label: Businesses and groups
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: buttonLabel
+                label: Button text
+                type: string
+      - name: page-learn
+        label: Learn
+        type: file
+        path: src/_data/pages/learn.json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search description
+            type: text
+            description: One or two sentences shown under the title in search results.
+          - name: eyebrow
+            label: Small label above the heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: lede
+            label: Intro text
+            type: text
+          - name: benefits
+            label: Reasons to compost
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: text
+                label: Text
+                type: text
+          - name: credit
+            label: Credit line
+            type: text
+          - name: creditUrl
+            label: Credit link
+            type: string
+          - name: creditLabel
+            label: Credit link text
+            type: string
+          - name: image
+            label: Photo
+            type: image
+          - name: alt
+            label: Photo description
+            type: string
+          - name: imageCaption
+            label: Photo caption
+            type: string
+            required: false
+          - name: events
+            label: Events section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: empty
+                label: Message when there are no events
+                type: text
+          - name: news
+            label: News section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: empty
+                label: Message when there are no posts
+                type: text
+      - name: page-about
+        label: About
+        type: file
+        path: src/_data/pages/about.json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search description
+            type: text
+            description: One or two sentences shown under the title in search results.
+          - name: eyebrow
+            label: Small label above the heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: lede
+            label: Intro text
+            type: text
+          - name: mission
+            label: Mission
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: paragraphs
+                label: Paragraphs
+                type: text
+                list: true
+          - name: focusHeading
+            label: Areas of focus heading
+            type: string
+          - name: focus
+            label: Areas of focus
+            type: string
+            list: true
+          - name: teamEyebrow
+            label: Team small label
+            type: string
+          - name: teamHeading
+            label: Team heading
+            type: string
+          - name: gallery
+            label: Photo gallery
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: photos
+                label: Photos
+                type: object
+                list:
+                  collapsible:
+                    collapsed: true
+                    summary: "{alt}"
+                fields:
+                  - name: image
+                    label: Photo
+                    type: image
+                  - name: alt
+                    label: Photo description
+                    type: string
+          - name: contact
+            label: Contact section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small label above the heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: text
+                label: Text
+                type: text
+              - name: buttonLabel
+                label: Button text
+                type: string
+      - name: extra-pages
+        label: Extra pages (add your own)
+        type: collection
+        path: src/extra-pages
+        filename: "{primary}.md"
+        view:
+          fields:
+            - title
+          primary: title
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: "Also sets the page address: \"Our Partners\" becomes /our-partners/. Add it to the menu under Announcement, links and contact."
+          - name: description
+            label: Search description
+            type: text
+            required: false
+          - name: eyebrow
+            label: Small label above the title
+            type: string
+            required: false
+          - name: intro
+            label: Intro text
+            type: text
+            required: false
+          - name: image
+            label: Photo at the top
+            type: image
+            required: false
+          - name: imageAlt
+            label: Photo description
+            type: string
+            required: false
+          - name: body
+            label: Page content
+            type: rich-text
+      - name: page-shop
+        label: Shop
+        type: file
+        path: src/_data/pages/shop.json
+        fields:
+          - name: title
+            label: Page title
+            type: string
+            description: Shown in the browser tab and in search results.
+          - name: description
+            label: Search description
+            type: text
+            description: One or two sentences shown under the title in search results.
+          - name: eyebrow
+            label: Small label above the heading
+            type: string
+          - name: heading
+            label: Heading
+            type: string
+          - name: lede
+            label: Intro text
+            type: text
+          - name: orderHeading
+            label: Request heading
+            type: string
+          - name: orderEmpty
+            label: Empty request message
+            type: string
+          - name: orderNote
+            label: Note under the form
+            type: text
+          - name: buttonLabel
+            label: Button text
+            type: string

@@ -1,0 +1,74 @@
+---
+layout: base.njk
+permalink: /whats-accepted/
+pageKey: accepted
+---
+{%- set p = pages.accepted -%}
+{% include "pagehead.njk" %}
+
+<section>
+  <div class="wrap check-grid">
+    <div class="checker">
+      <label for="item">{{ p.searchLabel }}</label>
+      <input id="item" type="search" placeholder="{{ p.searchPlaceholder }}" autocomplete="off">
+      <ul class="results" id="results" aria-live="polite" data-not-found="{{ p.notFound }}"></ul>
+    </div>
+    <div class="sec-head flush">
+      <h2>{{ p.aside.heading }}</h2>
+      <p>{{ p.aside.text }} <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      <p><a class="btn btn-line" href="{{ p.aside.guideUrl }}" style="margin-top:8px">{{ p.aside.guideLabel }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap grid2">
+    <article class="card">
+      <h2 style="font-size:1.4rem"><span class="tag yes">Yes</span> {{ p.yesHeading }}</h2>
+      {%- for group in accepted.groups %}
+      {%- set rows = accepted.items | where("status", "yes") | where("group", group) %}
+      {%- if rows.length %}
+      <h3 class="group-label">{{ group }}</h3>
+      <ul class="items">
+        {%- for item in rows %}
+        <li>{{ item.name }}{% if item.detail %}<small>{{ item.detail }}</small>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- endfor %}
+    </article>
+    <article class="card">
+      <h2 style="font-size:1.4rem"><span class="tag no">No</span> {{ p.noHeading }}</h2>
+      {%- for group in accepted.groups %}
+      {%- set rows = accepted.items | where("status", "no") | where("group", group) %}
+      {%- if rows.length %}
+      <h3 class="group-label">{{ group }}</h3>
+      <ul class="items">
+        {%- for item in rows %}
+        <li>{{ item.name }}{% if item.detail %}<small>{{ item.detail }}</small>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- endfor %}
+    </article>
+  </div>
+</section>
+
+<section id="tips">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="sec-head">
+        <p class="eyebrow">{{ p.tips.eyebrow }}</p>
+        <h2>{{ p.tips.heading }}</h2>
+      </div>
+      <ul class="tips">
+        {%- for tip in p.tips.items %}
+        <li>{{ tip }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <img class="photo" style="aspect-ratio: 4 / 5" src="{{ p.tips.image }}" alt="{{ p.tips.alt }}" width="1050" height="1400" loading="lazy">
+  </div>
+</section>
+
+<script id="accepted-data" type="application/json">{{ accepted.items | jsonSafe | safe }}</script>

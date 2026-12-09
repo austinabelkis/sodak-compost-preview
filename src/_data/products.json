@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Five-gallon bucket",
+    "price": 10,
+    "priceLabel": "$10",
+    "note": "The standard swap bucket. Yours to keep.",
+    "image": "/assets/img/green-buckets.jpg",
+    "alt": "Green five-gallon SoDak Compost buckets"
+  },
+  {
+    "name": "Countertop bucket",
+    "price": 15,
+    "priceLabel": "$15",
+    "note": "Three gallons, for smaller kitchens.",
+    "image": "/assets/img/buckets-and-liners.jpg",
+    "alt": "A black countertop compost caddy beside green buckets and a roll of liners"
+  },
+  {
+    "name": "Five-gallon liners",
+    "price": 10,
+    "priceLabel": "$10 for 25",
+    "note": "BioBag compostable liners.",
+    "image": "",
+    "alt": ""
+  },
+  {
+    "name": "Countertop liners",
+    "price": 5,
+    "priceLabel": "$5 for 25",
+    "note": "Sized for the three-gallon bucket.",
+    "image": "",
+    "alt": ""
+  }
+]

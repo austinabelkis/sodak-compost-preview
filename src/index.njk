@@ -1,0 +1,108 @@
+---
+layout: base.njk
+permalink: /
+pageKey: home
+---
+{%- set p = pages.home -%}
+<div class="soilband hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">{{ p.hero.eyebrow }}</p>
+      <h1>{{ p.hero.heading | highlight(p.hero.highlight) | safe }}</h1>
+      <p class="lede">{{ p.hero.lede }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ p.hero.primaryUrl }}">{{ p.hero.primaryLabel }}</a>
+        <a class="btn btn-ghost" href="{{ p.hero.secondaryUrl }}">{{ p.hero.secondaryLabel }}</a>
+      </div>
+      {% if p.hero.fine %}<p class="fine">{{ p.hero.fine }}</p>{% endif %}
+    </div>
+    <aside class="today" aria-label="{{ p.today.heading }}">
+      <h2>{{ p.today.heading }}</h2>
+      <p class="when" data-today>Sioux Falls time</p>
+      {%- for loc in locations %}
+      <div class="site-row" data-loc="{{ loc.id }}">
+        <div>
+          <strong>{{ loc.name }}</strong>
+          <span class="addr">{{ loc.shortAddress }}</span>
+          <div class="next" data-next>Staffed hours are on the Drop Off page</div>
+        </div>
+        <span class="pill" data-pill>Hours vary</span>
+      </div>
+      {%- endfor %}
+      <a class="more" href="/drop-off/">{{ p.today.linkLabel }}</a>
+    </aside>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ p.steps.eyebrow }}</p>
+      <h2>{{ p.steps.heading }}</h2>
+    </div>
+    <div class="steps">
+      {%- for step in p.steps.items %}
+      <div class="step">
+        <span class="num" aria-hidden="true">{{ loop.index }}</span>
+        <h3>{{ step.title }}</h3>
+        <p>{{ step.text }}</p>
+        {% if step.note %}<span class="price">{% if step.noteUrl %}<a href="{{ step.noteUrl }}">{{ step.note }}</a>{% else %}{{ step.note }}{% endif %}</span>{% endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap split">
+    <img class="photo" style="aspect-ratio: 4 / 3" src="{{ p.feature.image }}" alt="{{ p.feature.alt }}" width="1400" height="1050" loading="lazy">
+    <div class="sec-head flush">
+      <p class="eyebrow">{{ p.feature.eyebrow }}</p>
+      <h2>{{ p.feature.heading }}</h2>
+      <p>{{ p.feature.text }}</p>
+      <p><a class="btn btn-line" href="{{ p.feature.buttonUrl }}" style="margin-top:8px">{{ p.feature.buttonLabel }}</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="impact">
+  <div class="wrap stats">
+    {%- for stat in p.stats %}
+    <div class="stat"><b>{{ stat.figure }}</b><span>{{ stat.label }}</span></div>
+    {%- endfor %}
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ p.involved.eyebrow }}</p>
+      <h2>{{ p.involved.heading }}</h2>
+      <p>{{ p.involved.text }}</p>
+    </div>
+    <div class="grid3">
+      {%- for card in p.involved.cards %}
+      <article class="card{% if card.dark %} dark{% endif %}">
+        <h3>{{ card.title }}</h3>
+        {% if card.amount %}<div class="amount">{{ card.amount }} <small>{{ card.amountUnit }}</small></div>{% endif %}
+        <p>{{ card.text }}</p>
+        <a class="btn {% if card.dark %}btn-primary{% else %}btn-line{% endif %}" href="{{ card.buttonUrl }}">{{ card.buttonLabel }}</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="tint" id="newsletter">
+  <div class="wrap">
+    <div class="newsbox">
+      <div class="sec-head flush">
+        <h2>{{ p.newsletter.heading }}</h2>
+        <p>{{ p.newsletter.text }}</p>
+      </div>
+      <div>
+        {% include "newsletter-form.njk" %}
+      </div>
+    </div>
+  </div>
+</section>

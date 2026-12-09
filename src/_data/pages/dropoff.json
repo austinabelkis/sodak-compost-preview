@@ -1,0 +1,40 @@
+{
+  "title": "Drop-off sites and hours",
+  "description": "Where and when to drop off food scraps in Sioux Falls: IronFox Farm and Spirit of Joy Church, with staffed bucket-swap hours and a self-serve bin.",
+  "eyebrow": "Drop off",
+  "heading": "Two sites, two ways to drop off",
+  "lede": "Come during staffed hours for a bucket swap, or use the self-serve bin when it suits you.",
+  "ways": {
+    "eyebrow": "Two ways",
+    "heading": "Bucket swap or self-serve",
+    "image": "/assets/img/green-buckets.jpg",
+    "alt": "A stack of green SoDak Compost buckets with liners, on grass under a tree",
+    "items": [
+      {
+        "title": "Bucket swap",
+        "text": "During staffed hours, hand over your full bucket and take home a clean, lined one for the week ahead. This is the easiest way to keep your bucket fresh."
+      },
+      {
+        "title": "Self-serve",
+        "text": "Outside staffed hours, empty your scraps into the bin at the compost site and take a new liner from the green mailbox. You keep your own bucket. Self-serve is open around the clock in winter and limited in summer, when scraps can't sit out in the heat."
+      }
+    ]
+  },
+  "seasonal": {
+    "eyebrow": "Seasonal hours",
+    "heading": "Staffed hours by season",
+    "note": "Hours change with the onset of summer and winter."
+  },
+  "closures": {
+    "eyebrow": "Closures",
+    "heading": "Days we are closed"
+  },
+  "cost": {
+    "eyebrow": "Cost",
+    "heading": "Free to join, supported by members",
+    "text": "There is no fee to drop off. As a nonprofit we rely on grants, community donations and volunteers, so we ask those composting with us to consider giving $10 a month. All donations are tax deductible.",
+    "buttonLabel": "Sign up to compost",
+    "buttonUrl": "/get-involved/"
+  },
+  "faqHeading": "Common questions"
+}

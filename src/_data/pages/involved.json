@@ -1,0 +1,42 @@
+{
+  "title": "Get involved",
+  "description": "Sign up to compost with SoDak Compost, make a tax-deductible donation, volunteer at a drop-off site, or bring composting to your business in Sioux Falls.",
+  "eyebrow": "Get involved",
+  "heading": "Compost with us, give, or lend a hand",
+  "lede": "Grants, donations and volunteers keep both sites running.",
+  "start": {
+    "eyebrow": "Start composting",
+    "heading": "Apply in a minute",
+    "text": "Want to recycle your food scraps at our community compost site? Fill out the application form and we will be in touch with next steps.",
+    "buttonLabel": "Apply to participate",
+    "note": "The application opens in a Google Form.",
+    "steps": [
+      "Fill out the application form",
+      "We reply with next steps and what to bring",
+      "Pick up a bucket and start dropping off"
+    ]
+  },
+  "give": {
+    "heading": "Give",
+    "text": "Your donation buys materials to build and maintain our compost system and covers the cost of running the compost sites. SoDak Compost is a 501(c)(3), so gifts are tax deductible.",
+    "amount": "$10",
+    "amountUnit": "a month suggested for members",
+    "buttonLabel": "Make a donation"
+  },
+  "volunteer": {
+    "heading": "Volunteer",
+    "text": "We are always in need of extra hands. Tell us what sounds good and we'll be in touch.",
+    "roles": [
+      "Host a bucket swap",
+      "Turn and tend the piles",
+      "Help at workshops and events"
+    ],
+    "buttonLabel": "I'm interested"
+  },
+  "business": {
+    "eyebrow": "For businesses and groups",
+    "heading": "Compost at work",
+    "text": "We offer ways for local businesses to keep food scraps out of the landfill. Restaurants, offices, churches and schools are welcome to get in touch. Tell us about your space and how much food waste you produce.",
+    "buttonLabel": "Send"
+  }
+}

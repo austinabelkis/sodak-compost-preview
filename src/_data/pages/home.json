@@ -1,0 +1,90 @@
+{
+  "title": "Community composting in Sioux Falls",
+  "description": "Drop off your food scraps at two Sioux Falls sites and SoDak Compost turns them into compost. Free to join and run by volunteers.",
+  "hero": {
+    "eyebrow": "Community composting in Sioux Falls",
+    "heading": "Drop off your food scraps. We turn them into compost.",
+    "highlight": "compost",
+    "lede": "SoDak Compost is South Dakota's first community composting nonprofit. Bring a bucket to one of two drop-off sites and keep your kitchen scraps out of the landfill.",
+    "primaryLabel": "Start composting",
+    "primaryUrl": "/get-involved/",
+    "secondaryLabel": "Find a drop-off site",
+    "secondaryUrl": "/drop-off/",
+    "fine": "Free to join. We ask members for $10 a month if they can."
+  },
+  "today": {
+    "heading": "Drop-off sites today",
+    "linkLabel": "Hours and how drop-off works"
+  },
+  "steps": {
+    "eyebrow": "How it works",
+    "heading": "Three steps, once a week",
+    "items": [
+      {
+        "title": "Get a bucket",
+        "text": "Pick up a five-gallon SoDak Compost bucket, or a three-gallon countertop bucket if you make less waste. They are yours to keep.",
+        "note": "$10 five-gallon · $15 countertop",
+        "noteUrl": "/shop/"
+      },
+      {
+        "title": "Fill it at home",
+        "text": "Collect fruit and vegetable scraps, coffee grounds, eggshells and more in a lined bucket through the week.",
+        "note": "Check what's accepted",
+        "noteUrl": "/whats-accepted/"
+      },
+      {
+        "title": "Swap it",
+        "text": "Bring your full bucket during staffed hours and take home a clean, lined one. Can't make it? Use the self-serve bin.",
+        "note": "See sites and hours",
+        "noteUrl": "/drop-off/"
+      }
+    ]
+  },
+  "feature": {
+    "eyebrow": "Where it goes",
+    "heading": "Your scraps become compost here",
+    "text": "Volunteers turn and tend the bins until food scraps break down into finished compost.",
+    "image": "/assets/img/turning-the-pile.jpg",
+    "alt": "Two volunteers turn food scraps in a wooden compost bin with shovels on a sunny day",
+    "buttonLabel": "Why compost?",
+    "buttonUrl": "/learn/"
+  },
+  "stats": [
+    { "figure": "15–20%", "label": "of what Sioux Falls sends to the landfill could be composted" },
+    { "figure": "2022", "label": "the year SoDak Compost started as a 501(c)(3)" },
+    { "figure": "2", "label": "community drop-off sites, with more planned" }
+  ],
+  "involved": {
+    "eyebrow": "Get involved",
+    "heading": "Run by volunteers, paid for by neighbors",
+    "text": "Grants, donations and volunteer hours keep both sites open. Every donation is tax deductible.",
+    "cards": [
+      {
+        "title": "Become a member",
+        "amount": "$10",
+        "amountUnit": "a month",
+        "text": "Covers materials and upkeep for the compost system you use every week.",
+        "buttonLabel": "Give monthly",
+        "buttonUrl": "/get-involved/#give",
+        "dark": true
+      },
+      {
+        "title": "Volunteer",
+        "text": "Host a bucket swap, turn the piles or help at a workshop.",
+        "buttonLabel": "See how to help",
+        "buttonUrl": "/get-involved/#volunteer"
+      },
+      {
+        "title": "Partner as a business",
+        "text": "Restaurants, offices, churches and schools can compost with us or sponsor a site.",
+        "buttonLabel": "Start a conversation",
+        "buttonUrl": "/get-involved/#business"
+      }
+    ]
+  },
+  "newsletter": {
+    "heading": "Get the Dirt",
+    "text": "Hour changes, workshops and news from the compost site.",
+    "buttonLabel": "Sign up"
+  }
+}

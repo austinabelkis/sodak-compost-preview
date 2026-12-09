@@ -1,0 +1,15 @@
+{
+  "name": "sodak-compost-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for SoDak Compost, a community composting nonprofit in Sioux Falls, South Dakota.",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "build:preview": "PREVIEW=1 eleventy --pathprefix=/sodak-compost-preview/ --output=_preview"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

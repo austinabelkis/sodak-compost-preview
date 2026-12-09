@@ -1,0 +1,42 @@
+{
+  "title": "About us",
+  "description": "SoDak Compost is South Dakota's first and only community composting nonprofit, a 501(c)(3) started in Sioux Falls in 2022. Meet the team and get in touch.",
+  "eyebrow": "About",
+  "heading": "South Dakota's first community composting nonprofit",
+  "lede": "Since 2022, SoDak Compost has given Sioux Falls residents an easy, affordable way to keep food scraps out of the landfill.",
+  "mission": {
+    "eyebrow": "Our mission",
+    "heading": "Create a culture of sustainability in Sioux Falls",
+    "paragraphs": [
+      "SoDak Compost is a locally owned, organic recycling 501(c)(3) nonprofit. We strengthen our community's connection to the problem of food waste, the potential of food scraps and the promise of compost.",
+      "Our mission is to create a culture around sustainability and raise awareness of the benefits of recycling surplus food and composting, through workshops, community partnerships and outreach."
+    ]
+  },
+  "focusHeading": "Our areas of focus",
+  "focus": [
+    "Diverting food scraps from the landfill",
+    "Educating on the potential of composting",
+    "Contributing to a culture of sustainability",
+    "Expanding locations throughout Sioux Falls",
+    "Sharing the benefits of good soil",
+    "Connecting to our food and its life cycle"
+  ],
+  "teamEyebrow": "The team",
+  "teamHeading": "Meet the team",
+  "gallery": {
+    "eyebrow": "At the sites",
+    "heading": "What it looks like",
+    "photos": [
+      { "image": "/assets/img/compost-bins.jpg", "alt": "Three wooden compost bins on a lawn, with trees and blue sky behind" },
+      { "image": "/assets/img/turning-the-pile.jpg", "alt": "Two volunteers turn food scraps in a wooden compost bin with shovels" },
+      { "image": "/assets/img/buckets-with-squash.jpg", "alt": "Two green SoDak Compost buckets topped with large squash, against a wooden wall" },
+      { "image": "/assets/img/compost-thermometer.jpg", "alt": "A compost thermometer in a pile of dark compost" }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Partners and contact",
+    "heading": "Get in touch",
+    "text": "Our drop-off sites are hosted by IronFox Farm and Spirit of Joy Church. Questions about composting, volunteering or partnering? Send us a note.",
+    "buttonLabel": "Send"
+  }
+}

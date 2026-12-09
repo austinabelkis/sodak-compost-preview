@@ -1,0 +1,41 @@
+{
+  "title": "Why compost?",
+  "description": "Why composting matters in Sioux Falls: less in the landfill, healthier soil and a lighter climate footprint. Plus workshops, events and news from SoDak Compost.",
+  "eyebrow": "Learn",
+  "heading": "Why compost?",
+  "lede": "Composting is the natural process of recycling organic matter, such as food scraps, into a fertilizer that enriches soil and plants. It is a simple way to recycle the waste we make at home.",
+  "benefits": [
+    {
+      "title": "Reduce your waste",
+      "text": "Between 15 and 20 percent of what goes into the Sioux Falls landfill is compostable. Composting shrinks the landfill and your household trash."
+    },
+    {
+      "title": "Enhance the soil",
+      "text": "Compost increases soil fertility, suppresses plant diseases, improves soil structure and helps soil hold water and support microbial life."
+    },
+    {
+      "title": "Protect the climate",
+      "text": "Food scraps in landfills and incinerators generate pollutants like methane. Food scraps turned into compost sequester carbon instead."
+    },
+    {
+      "title": "Grow your community",
+      "text": "Community composting gets people talking about how to shrink their \"foodprint\" and, at a larger scale, creates jobs and volunteer opportunities."
+    }
+  ],
+  "credit": "Adapted from the Institute for Local Self-Reliance, a national nonprofit working to strengthen local economies and redirect waste into local recycling, composting and reuse. Reprinted with permission.",
+  "creditUrl": "https://ilsr.org/composting/community-composters/",
+  "creditLabel": "More on community composting from ILSR",
+  "image": "/assets/img/compost-thermometer.jpg",
+  "alt": "A compost thermometer pushed into a pile of dark, crumbly compost",
+  "imageCaption": "A working pile heats up as food scraps break down.",
+  "events": {
+    "eyebrow": "Workshops and events",
+    "heading": "Come see how it works",
+    "empty": "Nothing on the calendar right now. Sign up for Get the Dirt to hear about the next workshop first."
+  },
+  "news": {
+    "eyebrow": "News",
+    "heading": "From the compost site",
+    "empty": "No news posts yet."
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Deirdre",
+    "role": "Founder",
+    "bio": "Deirdre arrived in Sioux Falls in July 2021 from Brooklyn, New York. Despite a growing interest in sustainability, she quickly learned her limits here: as an apartment resident, she had no option to recycle food scraps or compost. That absence led her to create her own solution, SoDak Compost.",
+    "photo": "/assets/img/deirdre.jpg"
+  },
+  {
+    "name": "Carlos",
+    "role": "Co-founder and community compost specialist",
+    "bio": "Raised in Sioux Falls, Carlos has a strong connection to nature and is passionate about the power of composting. He is dedicated to educating and engaging the community on the benefits of turning food \"waste\" into a valuable resource for our earth. His work as a community composter supports environmental sustainability and fosters a stronger, more connected community.",
+    "photo": "/assets/img/carlos.jpg"
+  }
+]

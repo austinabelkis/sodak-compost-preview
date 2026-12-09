@@ -1,0 +1,18 @@
+---
+layout: base.njk
+---
+<div class="soilband pagehead">
+  <div class="wrap">
+    <p class="eyebrow">News</p>
+    <h1>{{ title }}</h1>
+    <p class="lede"><time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+  </div>
+</div>
+<section>
+  <div class="wrap">
+    <article class="post">
+      {{ content | safe }}
+    </article>
+    <p style="margin-top:28px"><a class="btn btn-line btn-sm" href="/learn/#news">All news</a></p>
+  </div>
+</section>

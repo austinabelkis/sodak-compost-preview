@@ -1,0 +1,124 @@
+---
+layout: base.njk
+permalink: /drop-off/
+pageKey: dropoff
+---
+{%- set p = pages.dropoff -%}
+{% include "pagehead.njk" %}
+
+<section>
+  <div class="wrap grid2">
+    {%- for loc in locations %}
+    <article class="site" data-loc="{{ loc.id }}" id="{{ loc.id }}">
+      <iframe class="mapframe" title="Map showing {{ loc.name }}, {{ loc.street }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q={{ loc.mapAddress | urlencode }}&output=embed"></iframe>
+      <div class="body">
+        <div class="head">
+          <div><h2 style="font-size:1.22rem">{{ loc.name }}</h2><p class="addr">{{ loc.street }}, {{ loc.cityLine }}</p></div>
+          <span class="pill" data-pill>Hours vary</span>
+        </div>
+        {%- for season in loc.seasons %}
+        <div data-months="{{ season.months | join(',') }}">
+          {% if loc.seasons.length > 1 %}<p class="season-label">{{ season.name }}, {{ season.label }}</p>{% endif %}
+          <table>
+            <tbody>
+              {%- for slot in season.staffed %}
+              <tr><th scope="row">{{ slot.day }}</th><td>{{ slot.open | hoursRange(slot.close) }}</td></tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+        {%- endfor %}
+        <table>
+          <tbody>
+            <tr><th scope="row">Self-serve bin</th><td>{{ loc.selfServe }}</td></tr>
+          </tbody>
+        </table>
+        <p class="note" data-next></p>
+        <a class="btn btn-leaf btn-sm" href="https://www.google.com/maps/dir/?api=1&destination={{ loc.mapAddress | urlencode }}" style="justify-self:start">Get directions</a>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ p.ways.eyebrow }}</p>
+      <h2>{{ p.ways.heading }}</h2>
+    </div>
+    <div class="split">
+      <img class="photo" style="aspect-ratio: 5 / 4" src="{{ p.ways.image }}" alt="{{ p.ways.alt }}" width="1050" height="1400" loading="lazy">
+      <div class="stack">
+        {%- for way in p.ways.items %}
+        <article class="card">
+          <h3>{{ way.title }}</h3>
+          <p>{{ way.text }}</p>
+        </article>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ p.seasonal.eyebrow }}</p>
+      <h2>{{ p.seasonal.heading }}</h2>
+      <p>{{ p.seasonal.note }}</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th scope="col">Site and season</th><th scope="col">Days</th><th scope="col">Hours</th></tr></thead>
+        <tbody>
+          {%- for loc in locations %}
+          {%- for season in loc.seasons %}
+          <tr{% if loc.seasons.length > 1 %} data-months="{{ season.months | join(',') }}" data-season-mode="mark"{% endif %}>
+            <th scope="row">{{ loc.name }}: {{ season.label }}</th>
+            <td>{% for slot in season.staffed %}{{ slot.day }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+            <td>{% for slot in season.staffed %}{{ slot.open | hoursRange(slot.close) }}{% if not loop.last %}<br>{% endif %}{% endfor %}</td>
+          </tr>
+          {%- endfor %}
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% if closures.length %}
+<section class="tint" data-closures>
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ p.closures.eyebrow }}</p>
+      <h2>{{ p.closures.heading }}</h2>
+    </div>
+    <ul class="plain">
+      {%- for closure in closures %}
+      <li data-closure-date="{{ closure.date }}"><span>{{ closure.date | weekday }}, {{ closure.date | readableDate }}{% if closure.note %}: {{ closure.note }}{% endif %}</span><span>{% if closure.location and closure.location != "all" %}{{ (locations | where("id", closure.location) | first).name }}{% else %}Both sites{% endif %}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="tint">
+  <div class="wrap check-grid">
+    <div class="sec-head flush">
+      <p class="eyebrow">{{ p.cost.eyebrow }}</p>
+      <h2>{{ p.cost.heading }}</h2>
+      <p>{{ p.cost.text }}</p>
+      <p><a class="btn btn-leaf" href="{{ p.cost.buttonUrl }}" style="margin-top:8px">{{ p.cost.buttonLabel }}</a></p>
+    </div>
+    <div>
+      <h2 class="sr-only">{{ p.faqHeading }}</h2>
+      {%- for faq in faqs %}
+      <details>
+        <summary>{{ faq.question }}</summary>
+        <p>{{ faq.answer }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

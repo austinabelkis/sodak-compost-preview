@@ -1,0 +1,121 @@
+{%- set p = pages[pageKey] if pageKey else {} -%}
+{%- set metaTitle = title or p.title -%}
+{%- set metaDescription = description or summary or p.description or site.description -%}
+{%- set fullTitle = (site.name + " | " + site.tagline) if page.url == "/" else (metaTitle + " | " + site.name) -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ metaDescription }}">
+{%- if preview %}
+<meta name="robots" content="noindex, nofollow">
+{%- else %}
+<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ fullTitle }}">
+<meta property="og:description" content="{{ metaDescription }}">
+{%- if not preview %}
+<meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+<meta property="og:image" content="{{ site.shareImage | absoluteUrl(site.url) }}">
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#221a13">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css">
+{%- if page.url == "/" and not preview %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "NGO",
+  "name": site.name,
+  "url": site.url,
+  "email": site.email,
+  "description": site.description,
+  "foundingDate": "2022",
+  "areaServed": "Sioux Falls, South Dakota",
+  "sameAs": ["https://www.instagram.com/" + site.instagram]
+} | jsonSafe | safe }}</script>
+{%- endif %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{% if preview %}
+<div class="preview-banner"><strong>Preview build.</strong> A proposed new site for sodakcompost.org, not yet the official site.</div>
+{% endif %}
+<div class="notice">
+  <div class="wrap">
+    <span {% if not site.announcement.text %}data-season-note{% endif %}>{{ site.announcement.text or "Drop-off hours change with the season." }}</span>
+    {% if site.announcement.linkUrl %}<a href="{{ site.announcement.linkUrl }}">{{ site.announcement.linkText }}</a>{% endif %}
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <img src="/assets/img/logo-on-dark.svg" alt="{{ site.name }}, community grown" width="222" height="44">
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {%- for item in site.nav %}
+        <li><a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="/get-involved/#give">Donate</a>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img class="foot-logo" src="/assets/img/logo-stacked-on-dark.svg" alt="{{ site.name }}, community grown" width="200" height="94" loading="lazy">
+        <p>{{ site.blurb }}</p>
+      </div>
+      {%- for loc in locations %}
+      <div>
+        <h2>{{ loc.name }}</h2>
+        <ul>
+          <li>{{ loc.shortAddress }}</li>
+          {%- for season in loc.seasons %}
+          {%- for slot in season.staffed %}
+          <li data-months="{{ season.months | join(',') }}">{{ slot.day | dayShort }} {{ slot.open | hoursRange(slot.close) }}{% if loc.seasons.length > 1 %} <span data-season-tag>({{ season.label }})</span>{% endif %}</li>
+          {%- endfor %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><a href="https://www.instagram.com/{{ site.instagram }}">Instagram: @{{ site.instagram }}</a></li>
+          <li><a href="/get-involved/#volunteer">Volunteer</a></li>
+          <li><a href="/about/#contact">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">&copy; {{ year }} {{ site.name }}. {{ site.city }}. A 501(c)(3) nonprofit; donations are tax deductible.</p>
+  </div>
+</footer>
+
+<script id="site-data" type="application/json">{{ {
+  "timezone": site.timezone,
+  "email": site.email,
+  "locations": locations,
+  "closures": closures
+} | jsonSafe | safe }}</script>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

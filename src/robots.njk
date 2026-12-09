@@ -1,0 +1,8 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+{% if preview %}Disallow: /{% else %}Allow: /
+
+Sitemap: {{ "/sitemap.xml" | absoluteUrl(site.url) }}{% endif %}

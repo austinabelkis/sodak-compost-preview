@@ -1,0 +1,54 @@
+---
+layout: base.njk
+permalink: /shop/
+pageKey: shop
+---
+{%- set p = pages.shop -%}
+{% include "pagehead.njk" %}
+
+<section>
+  <div class="wrap">
+    <div class="grid4">
+      {%- for product in products %}
+      <article class="product">
+        <div class="pic">
+          {%- if product.image %}
+          <img src="{{ product.image }}" alt="{{ product.alt }}" loading="lazy">
+          {%- else %}
+          <svg viewBox="0 0 80 90" aria-hidden="true"><rect x="16" y="22" width="48" height="52" rx="5" fill="#9cc38f"/><rect x="23" y="36" width="34" height="6" rx="3" fill="#2c5a33"/><rect x="23" y="48" width="22" height="6" rx="3" fill="#2c5a33"/></svg>
+          {%- endif %}
+        </div>
+        <h2 style="font-size:1.02rem">{{ product.name }}</h2>
+        <span class="cost">{{ product.priceLabel }}</span>
+        <p>{{ product.note }}</p>
+        <button class="btn btn-line btn-sm" type="button" data-add="{{ loop.index0 }}" hidden>Add</button>
+      </article>
+      {%- endfor %}
+    </div>
+    <div class="card order">
+      <h2 style="font-size:1.22rem">{{ p.orderHeading }}</h2>
+      <ul class="plain" id="orderList"><li><span>{{ p.orderEmpty }}</span><span></span></li></ul>
+      <div class="total"><span>Total</span><span id="orderTotal">$0</span></div>
+      {%- set subject = "Bucket and liner request" %}
+      <form {% include "form-attrs.njk" %} data-thanks="Thanks. We will confirm your request by email.">
+        <div class="fields">
+          <div><label for="or-name">Name</label><input id="or-name" type="text" name="name" data-label="Name" autocomplete="name" required></div>
+          <div><label for="or-email">Email</label><input id="or-email" type="email" name="email" data-label="Email" autocomplete="email" required></div>
+        </div>
+        <div><label for="or-site">Pickup site</label>
+          <select id="or-site" name="pickup" data-label="Pickup site">
+            {%- for loc in locations %}
+            <option>{{ loc.name }}</option>
+            {%- endfor %}
+          </select></div>
+        <div><label for="or-order">What you need</label><textarea id="or-order" name="order" data-label="Request" required></textarea></div>
+        {% include "honeypot.njk" %}
+        <button class="btn btn-leaf" type="submit" style="justify-self:start">{{ p.buttonLabel }}</button>
+      </form>
+      <p class="form-note" role="status"></p>
+      <p class="note">{{ p.orderNote }}</p>
+    </div>
+  </div>
+</section>
+
+<script id="products-data" type="application/json">{{ products | jsonSafe | safe }}</script>

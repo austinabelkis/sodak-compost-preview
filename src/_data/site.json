@@ -1,0 +1,39 @@
+{
+  "name": "SoDak Compost",
+  "url": "https://www.sodakcompost.org",
+  "tagline": "Community composting in Sioux Falls",
+  "description": "SoDak Compost is South Dakota's first community composting nonprofit. Drop off your food scraps at two Sioux Falls sites and we turn them into compost.",
+  "blurb": "A 501(c)(3) nonprofit keeping food scraps out of the Sioux Falls landfill since 2022.",
+  "email": "info@sodakcompost.org",
+  "instagram": "sodak_compost",
+  "city": "Sioux Falls, South Dakota",
+  "timezone": "America/Chicago",
+  "shareImage": "/assets/img/turning-the-pile.jpg",
+
+  "announcement": {
+    "text": "",
+    "linkText": "See drop-off hours",
+    "linkUrl": "/drop-off/"
+  },
+
+  "signupFormUrl": "https://forms.gle/ULkGLu9TjvJvPCae9",
+  "donateUrl": "https://www.sodakcompost.org/take-action",
+
+  "forms": {
+    "endpoint": "",
+    "accessKey": ""
+  },
+  "newsletter": {
+    "action": "",
+    "emailField": "EMAIL"
+  },
+
+  "nav": [
+    { "label": "Drop Off", "url": "/drop-off/" },
+    { "label": "What's Accepted", "url": "/whats-accepted/" },
+    { "label": "Get Involved", "url": "/get-involved/" },
+    { "label": "Learn", "url": "/learn/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Shop", "url": "/shop/" }
+  ]
+}

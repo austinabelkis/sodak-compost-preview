@@ -1,0 +1,1 @@
+data-form data-subject="{{ subject }}" action="mailto:{{ site.email }}" method="post" enctype="text/plain"{% if site.forms.endpoint %} data-endpoint="{{ site.forms.endpoint }}"{% endif %}{% if site.forms.accessKey %} data-access-key="{{ site.forms.accessKey }}"{% endif %}

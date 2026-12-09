@@ -1,0 +1,67 @@
+---
+layout: base.njk
+permalink: /learn/
+pageKey: learn
+---
+{%- set p = pages.learn -%}
+{% include "pagehead.njk" %}
+
+<section>
+  <div class="wrap grid2">
+    {%- for benefit in p.benefits %}
+    <article class="card"><h2 style="font-size:1.22rem">{{ benefit.title }}</h2><p>{{ benefit.text }}</p></article>
+    {%- endfor %}
+  </div>
+  <div class="wrap" style="margin-top:22px">
+    <p class="note">{{ p.credit }} <a href="{{ p.creditUrl }}">{{ p.creditLabel }}</a>.</p>
+  </div>
+</section>
+
+<section class="tint" id="events">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="sec-head">
+        <p class="eyebrow">{{ p.events.eyebrow }}</p>
+        <h2>{{ p.events.heading }}</h2>
+      </div>
+      <div class="stack" data-events>
+        {%- for event in collections.events %}
+        <article class="card event" data-event-date="{{ event.date | isoDate }}">
+          <span class="date">{{ event.date | weekday }}, {{ event.date | readableDate }}</span>
+          <h3>{{ event.data.title }}</h3>
+          <p class="meta">{{ event.data.time }}{% if event.data.time and event.data.place %} · {% endif %}{{ event.data.place }}</p>
+          {% if event.data.summary %}<p>{{ event.data.summary }}</p>{% endif %}
+          {% if event.data.link %}<a class="btn btn-line btn-sm" href="{{ event.data.link }}">{{ event.data.linkLabel or "Details and RSVP" }}</a>{% endif %}
+        </article>
+        {%- endfor %}
+        <p class="note" data-events-empty{% if collections.events.length %} hidden{% endif %}>{{ p.events.empty }} <a href="/#newsletter">Get the Dirt</a></p>
+      </div>
+    </div>
+    <figure>
+      <img class="photo" style="aspect-ratio: 4 / 5" src="{{ p.image }}" alt="{{ p.alt }}" width="1050" height="1400" loading="lazy">
+      {% if p.imageCaption %}<figcaption>{{ p.imageCaption }}</figcaption>{% endif %}
+    </figure>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ p.news.eyebrow }}</p>
+      <h2>{{ p.news.heading }}</h2>
+    </div>
+    {%- if collections.news.length %}
+    <ul class="post-list">
+      {%- for post in collections.news %}
+      <li>
+        <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+        <a href="{{ post.url }}">{{ post.data.title }}</a>
+        {% if post.data.summary %}<p class="note">{{ post.data.summary }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    <p class="note">{{ p.news.empty }}</p>
+    {%- endif %}
+  </div>
+</section>

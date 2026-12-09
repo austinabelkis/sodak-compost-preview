@@ -1,0 +1,84 @@
+---
+layout: base.njk
+permalink: /about/
+pageKey: about
+---
+{%- set p = pages.about -%}
+{% include "pagehead.njk" %}
+
+<section>
+  <div class="wrap">
+    <div class="split" style="margin-bottom:34px">
+      <div class="sec-head flush">
+        <p class="eyebrow">{{ p.mission.eyebrow }}</p>
+        <h2>{{ p.mission.heading }}</h2>
+        {%- for para in p.mission.paragraphs %}
+        <p>{{ para }}</p>
+        {%- endfor %}
+      </div>
+      <div class="card logo-card">
+        <img src="/assets/img/logo-stacked.svg" alt="{{ site.name }}, community grown" width="406" height="190">
+      </div>
+    </div>
+    <h3 style="margin-bottom:14px">{{ p.focusHeading }}</h3>
+    <ul class="focus">
+      {%- for item in p.focus %}
+      <li>{{ item }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">{{ p.teamEyebrow }}</p><h2>{{ p.teamHeading }}</h2></div>
+    <div class="grid2">
+      {%- for person in team %}
+      <article class="card">
+        {%- if person.photo %}
+        <img class="avatar" src="{{ person.photo }}" alt="{{ person.name }}, {{ person.role | lower }}" width="96" height="96" loading="lazy">
+        {%- else %}
+        <div class="avatar" aria-hidden="true">{{ person.name | first }}</div>
+        {%- endif %}
+        <div><h3>{{ person.name }}</h3><span class="role">{{ person.role }}</span></div>
+        <p>{{ person.bio }}</p>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% if p.gallery.photos.length %}
+<section>
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">{{ p.gallery.eyebrow }}</p><h2>{{ p.gallery.heading }}</h2></div>
+    <div class="gallery">
+      {%- for photo in p.gallery.photos %}
+      <img src="{{ photo.image }}" alt="{{ photo.alt }}" loading="lazy">
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="tint" id="contact">
+  <div class="wrap check-grid">
+    <div class="sec-head flush">
+      <p class="eyebrow">{{ p.contact.eyebrow }}</p>
+      <h2>{{ p.contact.heading }}</h2>
+      <p>{{ p.contact.text }}</p>
+      <p>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>Instagram: <a href="https://www.instagram.com/{{ site.instagram }}">@{{ site.instagram }}</a></p>
+    </div>
+    <div class="card">
+      {%- set subject = "Website contact" %}
+      <form {% include "form-attrs.njk" %} data-thanks="Thanks. Your message is on its way.">
+        <div><label for="ct-name">Name</label><input id="ct-name" type="text" name="name" data-label="Name" autocomplete="name" required></div>
+        <div><label for="ct-email">Email</label><input id="ct-email" type="email" name="email" data-label="Email" autocomplete="email" required></div>
+        <div><label for="ct-msg">Message</label><textarea id="ct-msg" name="message" data-label="Message" required></textarea></div>
+        {% include "honeypot.njk" %}
+        <button class="btn btn-leaf" type="submit" style="justify-self:start">{{ p.contact.buttonLabel }}</button>
+      </form>
+      <p class="form-note" role="status"></p>
+    </div>
+  </div>
+</section>

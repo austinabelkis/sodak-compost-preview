@@ -1,0 +1,75 @@
+---
+layout: base.njk
+permalink: /get-involved/
+pageKey: involved
+---
+{%- set p = pages.involved -%}
+{% include "pagehead.njk" %}
+
+<section id="start">
+  <div class="wrap check-grid">
+    <div class="sec-head flush">
+      <p class="eyebrow">{{ p.start.eyebrow }}</p>
+      <h2>{{ p.start.heading }}</h2>
+      <p>{{ p.start.text }}</p>
+    </div>
+    <div class="card">
+      <ol class="numbered">
+        {%- for step in p.start.steps %}
+        <li>{{ step }}</li>
+        {%- endfor %}
+      </ol>
+      <a class="btn btn-leaf" href="{{ site.signupFormUrl }}" target="_blank" rel="noopener">{{ p.start.buttonLabel }}</a>
+      <p class="note">{{ p.start.note }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap grid2">
+    <article class="card dark" id="give">
+      <h2 style="font-size:1.22rem">{{ p.give.heading }}</h2>
+      <div class="amount">{{ p.give.amount }} <small>{{ p.give.amountUnit }}</small></div>
+      <p>{{ p.give.text }}</p>
+      <a class="btn btn-primary" href="{{ site.donateUrl }}" target="_blank" rel="noopener">{{ p.give.buttonLabel }}</a>
+    </article>
+    <article class="card" id="volunteer">
+      <h2 style="font-size:1.22rem">{{ p.volunteer.heading }}</h2>
+      <p>{{ p.volunteer.text }}</p>
+      <ul class="plain">
+        {%- for role in p.volunteer.roles %}
+        <li><span>{{ role }}</span></li>
+        {%- endfor %}
+      </ul>
+      {%- set subject = "Volunteer interest" %}
+      <form class="inline-form" {% include "form-attrs.njk" %} data-thanks="Thanks. We will be in touch about volunteering.">
+        <label class="sr-only" for="vol-email">Email address</label>
+        <input id="vol-email" type="email" name="email" data-label="I would like to volunteer. My email" placeholder="Email address" autocomplete="email" required>
+        {% include "honeypot.njk" %}
+        <button class="btn btn-leaf" type="submit">{{ p.volunteer.buttonLabel }}</button>
+      </form>
+      <p class="form-note" role="status"></p>
+    </article>
+  </div>
+</section>
+
+<section id="business">
+  <div class="wrap check-grid">
+    <div class="sec-head flush">
+      <p class="eyebrow">{{ p.business.eyebrow }}</p>
+      <h2>{{ p.business.heading }}</h2>
+      <p>{{ p.business.text }}</p>
+    </div>
+    <div class="card">
+      {%- set subject = "Business composting enquiry" %}
+      <form {% include "form-attrs.njk" %} data-thanks="Thanks. We will be in touch.">
+        <div><label for="biz-org">Organization</label><input id="biz-org" type="text" name="organization" data-label="Organization" autocomplete="organization" required></div>
+        <div><label for="biz-email">Email</label><input id="biz-email" type="email" name="email" data-label="Email" autocomplete="email" required></div>
+        <div><label for="biz-msg">What do you have in mind?</label><textarea id="biz-msg" name="message" data-label="Message"></textarea></div>
+        {% include "honeypot.njk" %}
+        <button class="btn btn-leaf" type="submit" style="justify-self:start">{{ p.business.buttonLabel }}</button>
+      </form>
+      <p class="form-note" role="status"></p>
+    </div>
+  </div>
+</section>
